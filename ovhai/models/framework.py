@@ -1,4 +1,7 @@
-from typing import Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -12,28 +15,32 @@ T = TypeVar("T", bound="Framework")
 class Framework:
     """
     Attributes:
-        description (Union[Unset, str]):
-        doc_url (Union[None, Unset, str]):
-        id (Union[Unset, str]):
-        logo_url (Union[None, Unset, str]):
-        name (Union[Unset, str]):
-        partner_id (Union[Unset, str]):
-        saved_paths (Union[Unset, List[str]]):
+        description (str | Unset):
+        doc_url (None | str | Unset):
+        id (str | Unset):
+        logo_url (None | str | Unset):
+        name (str | Unset):
+        partner_id (str | Unset):
+        saved_paths (list[str] | Unset):
+        supported_qpus (list[str] | Unset):
+        type_ (None | str | Unset):
     """
 
-    description: Union[Unset, str] = UNSET
-    doc_url: Union[None, Unset, str] = UNSET
-    id: Union[Unset, str] = UNSET
-    logo_url: Union[None, Unset, str] = UNSET
-    name: Union[Unset, str] = UNSET
-    partner_id: Union[Unset, str] = UNSET
-    saved_paths: Union[Unset, List[str]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    description: str | Unset = UNSET
+    doc_url: None | str | Unset = UNSET
+    id: str | Unset = UNSET
+    logo_url: None | str | Unset = UNSET
+    name: str | Unset = UNSET
+    partner_id: str | Unset = UNSET
+    saved_paths: list[str] | Unset = UNSET
+    supported_qpus: list[str] | Unset = UNSET
+    type_: None | str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         description = self.description
 
-        doc_url: Union[None, Unset, str]
+        doc_url: None | str | Unset
         if isinstance(self.doc_url, Unset):
             doc_url = UNSET
         else:
@@ -41,7 +48,7 @@ class Framework:
 
         id = self.id
 
-        logo_url: Union[None, Unset, str]
+        logo_url: None | str | Unset
         if isinstance(self.logo_url, Unset):
             logo_url = UNSET
         else:
@@ -51,11 +58,21 @@ class Framework:
 
         partner_id = self.partner_id
 
-        saved_paths: Union[Unset, List[str]] = UNSET
+        saved_paths: list[str] | Unset = UNSET
         if not isinstance(self.saved_paths, Unset):
             saved_paths = self.saved_paths
 
-        field_dict: Dict[str, Any] = {}
+        supported_qpus: list[str] | Unset = UNSET
+        if not isinstance(self.supported_qpus, Unset):
+            supported_qpus = self.supported_qpus
+
+        type_: None | str | Unset
+        if isinstance(self.type_, Unset):
+            type_ = UNSET
+        else:
+            type_ = self.type_
+
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if description is not UNSET:
@@ -72,31 +89,35 @@ class Framework:
             field_dict["partnerId"] = partner_id
         if saved_paths is not UNSET:
             field_dict["savedPaths"] = saved_paths
+        if supported_qpus is not UNSET:
+            field_dict["supportedQpus"] = supported_qpus
+        if type_ is not UNSET:
+            field_dict["type"] = type_
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = {k: v for k, v in src_dict.items() if v is not None}
         description = d.pop("description", UNSET)
 
-        def _parse_doc_url(data: object) -> Union[None, Unset, str]:
+        def _parse_doc_url(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         doc_url = _parse_doc_url(d.pop("docUrl", UNSET))
 
         id = d.pop("id", UNSET)
 
-        def _parse_logo_url(data: object) -> Union[None, Unset, str]:
+        def _parse_logo_url(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         logo_url = _parse_logo_url(d.pop("logoUrl", UNSET))
 
@@ -104,7 +125,18 @@ class Framework:
 
         partner_id = d.pop("partnerId", UNSET)
 
-        saved_paths = cast(List[str], d.pop("savedPaths", UNSET))
+        saved_paths = cast(list[str], d.pop("savedPaths", UNSET))
+
+        supported_qpus = cast(list[str], d.pop("supportedQpus", UNSET))
+
+        def _parse_type_(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        type_ = _parse_type_(d.pop("type", UNSET))
 
         framework = cls(
             description=description,
@@ -114,13 +146,15 @@ class Framework:
             name=name,
             partner_id=partner_id,
             saved_paths=saved_paths,
+            supported_qpus=supported_qpus,
+            type_=type_,
         )
 
         framework.additional_properties = d
         return framework
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

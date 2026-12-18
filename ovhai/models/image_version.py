@@ -1,9 +1,10 @@
-import datetime
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..ovhai_types import UNSET, Unset
 
@@ -19,72 +20,70 @@ T = TypeVar("T", bound="ImageVersion")
 class ImageVersion:
     """
     Attributes:
-        created_at (Union[Unset, datetime.datetime]):
-        default (Union[Unset, bool]):
-        editor_version (Union[None, Unset, str]):
-        framework_version (Union[None, Unset, str]):
-        image (Union[Unset, Image]):
-        image_id (Union[None, Unset, str]):
-        mirror_status (Union[Unset, ImageMirrorStatus]):
-        partner_id (Union[None, Unset, str]):
-        published (Union[Unset, bool]):
-        published_at (Union[None, Unset, datetime.datetime]):
-        size (Union[None, Unset, int]):
-        tag (Union[Unset, str]):
-        updated_at (Union[Unset, datetime.datetime]):
-        uuid (Union[Unset, str]):
+        created_at (str | Unset):
+        default (bool | Unset):
+        editor_version (None | str | Unset):
+        framework_version (None | str | Unset):
+        image (Image | Unset):
+        image_id (None | str | Unset):
+        mirror_status (ImageMirrorStatus | Unset):
+        partner_id (None | str | Unset):
+        published (bool | Unset):
+        published_at (None | str | Unset):
+        size (int | None | Unset):
+        tag (str | Unset):
+        updated_at (str | Unset):
+        uuid (str | Unset):
     """
 
-    created_at: Union[Unset, datetime.datetime] = UNSET
-    default: Union[Unset, bool] = UNSET
-    editor_version: Union[None, Unset, str] = UNSET
-    framework_version: Union[None, Unset, str] = UNSET
-    image: Union[Unset, "Image"] = UNSET
-    image_id: Union[None, Unset, str] = UNSET
-    mirror_status: Union[Unset, "ImageMirrorStatus"] = UNSET
-    partner_id: Union[None, Unset, str] = UNSET
-    published: Union[Unset, bool] = UNSET
-    published_at: Union[None, Unset, datetime.datetime] = UNSET
-    size: Union[None, Unset, int] = UNSET
-    tag: Union[Unset, str] = UNSET
-    updated_at: Union[Unset, datetime.datetime] = UNSET
-    uuid: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    created_at: str | Unset = UNSET
+    default: bool | Unset = UNSET
+    editor_version: None | str | Unset = UNSET
+    framework_version: None | str | Unset = UNSET
+    image: Image | Unset = UNSET
+    image_id: None | str | Unset = UNSET
+    mirror_status: ImageMirrorStatus | Unset = UNSET
+    partner_id: None | str | Unset = UNSET
+    published: bool | Unset = UNSET
+    published_at: None | str | Unset = UNSET
+    size: int | None | Unset = UNSET
+    tag: str | Unset = UNSET
+    updated_at: str | Unset = UNSET
+    uuid: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        created_at: Union[Unset, str] = UNSET
-        if not isinstance(self.created_at, Unset):
-            created_at = self.created_at.isoformat()
+    def to_dict(self) -> dict[str, Any]:
+        created_at = self.created_at
 
         default = self.default
 
-        editor_version: Union[None, Unset, str]
+        editor_version: None | str | Unset
         if isinstance(self.editor_version, Unset):
             editor_version = UNSET
         else:
             editor_version = self.editor_version
 
-        framework_version: Union[None, Unset, str]
+        framework_version: None | str | Unset
         if isinstance(self.framework_version, Unset):
             framework_version = UNSET
         else:
             framework_version = self.framework_version
 
-        image: Union[Unset, Dict[str, Any]] = UNSET
+        image: dict[str, Any] | Unset = UNSET
         if not isinstance(self.image, Unset):
             image = self.image.to_dict()
 
-        image_id: Union[None, Unset, str]
+        image_id: None | str | Unset
         if isinstance(self.image_id, Unset):
             image_id = UNSET
         else:
             image_id = self.image_id
 
-        mirror_status: Union[Unset, Dict[str, Any]] = UNSET
+        mirror_status: dict[str, Any] | Unset = UNSET
         if not isinstance(self.mirror_status, Unset):
             mirror_status = self.mirror_status.to_dict()
 
-        partner_id: Union[None, Unset, str]
+        partner_id: None | str | Unset
         if isinstance(self.partner_id, Unset):
             partner_id = UNSET
         else:
@@ -92,15 +91,13 @@ class ImageVersion:
 
         published = self.published
 
-        published_at: Union[None, Unset, str]
+        published_at: None | str | Unset
         if isinstance(self.published_at, Unset):
             published_at = UNSET
-        elif isinstance(self.published_at, datetime.datetime):
-            published_at = self.published_at.isoformat()
         else:
             published_at = self.published_at
 
-        size: Union[None, Unset, int]
+        size: int | None | Unset
         if isinstance(self.size, Unset):
             size = UNSET
         else:
@@ -108,13 +105,11 @@ class ImageVersion:
 
         tag = self.tag
 
-        updated_at: Union[Unset, str] = UNSET
-        if not isinstance(self.updated_at, Unset):
-            updated_at = self.updated_at.isoformat()
+        updated_at = self.updated_at
 
         uuid = self.uuid
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if created_at is not UNSET:
@@ -149,106 +144,88 @@ class ImageVersion:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.image import Image
         from ..models.image_mirror_status import ImageMirrorStatus
 
-        d = src_dict.copy()
-        _created_at = d.pop("createdAt", UNSET)
-        created_at: Union[Unset, datetime.datetime]
-        if isinstance(_created_at, Unset):
-            created_at = UNSET
-        else:
-            created_at = isoparse(_created_at)
+        d = {k: v for k, v in src_dict.items() if v is not None}
+        created_at = d.pop("createdAt", UNSET)
 
         default = d.pop("default", UNSET)
 
-        def _parse_editor_version(data: object) -> Union[None, Unset, str]:
+        def _parse_editor_version(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         editor_version = _parse_editor_version(d.pop("editorVersion", UNSET))
 
-        def _parse_framework_version(data: object) -> Union[None, Unset, str]:
+        def _parse_framework_version(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         framework_version = _parse_framework_version(d.pop("frameworkVersion", UNSET))
 
         _image = d.pop("image", UNSET)
-        image: Union[Unset, Image]
+        image: Image | Unset
         if isinstance(_image, Unset):
             image = UNSET
         else:
             image = Image.from_dict(_image)
 
-        def _parse_image_id(data: object) -> Union[None, Unset, str]:
+        def _parse_image_id(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         image_id = _parse_image_id(d.pop("imageId", UNSET))
 
         _mirror_status = d.pop("mirrorStatus", UNSET)
-        mirror_status: Union[Unset, ImageMirrorStatus]
+        mirror_status: ImageMirrorStatus | Unset
         if isinstance(_mirror_status, Unset):
             mirror_status = UNSET
         else:
             mirror_status = ImageMirrorStatus.from_dict(_mirror_status)
 
-        def _parse_partner_id(data: object) -> Union[None, Unset, str]:
+        def _parse_partner_id(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         partner_id = _parse_partner_id(d.pop("partnerId", UNSET))
 
         published = d.pop("published", UNSET)
 
-        def _parse_published_at(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_published_at(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                published_at_type_0 = isoparse(data)
-
-                return published_at_type_0
-            except:  # noqa: E722
-                pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(None | str | Unset, data)
 
         published_at = _parse_published_at(d.pop("publishedAt", UNSET))
 
-        def _parse_size(data: object) -> Union[None, Unset, int]:
+        def _parse_size(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         size = _parse_size(d.pop("size", UNSET))
 
         tag = d.pop("tag", UNSET)
 
-        _updated_at = d.pop("updatedAt", UNSET)
-        updated_at: Union[Unset, datetime.datetime]
-        if isinstance(_updated_at, Unset):
-            updated_at = UNSET
-        else:
-            updated_at = isoparse(_updated_at)
+        updated_at = d.pop("updatedAt", UNSET)
 
         uuid = d.pop("uuid", UNSET)
 
@@ -273,7 +250,7 @@ class ImageVersion:
         return image_version
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

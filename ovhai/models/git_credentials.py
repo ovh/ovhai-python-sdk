@@ -1,4 +1,7 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -17,24 +20,24 @@ T = TypeVar("T", bound="GitCredentials")
 class GitCredentials:
     """
     Attributes:
-        basic_auth (Union[Unset, HTTPSBasicAuth]):
-        ssh_keypair (Union[Unset, SSHKeyPair]):
+        basic_auth (HTTPSBasicAuth | Unset):
+        ssh_keypair (SSHKeyPair | Unset):
     """
 
-    basic_auth: Union[Unset, "HTTPSBasicAuth"] = UNSET
-    ssh_keypair: Union[Unset, "SSHKeyPair"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    basic_auth: HTTPSBasicAuth | Unset = UNSET
+    ssh_keypair: SSHKeyPair | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        basic_auth: Union[Unset, Dict[str, Any]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        basic_auth: dict[str, Any] | Unset = UNSET
         if not isinstance(self.basic_auth, Unset):
             basic_auth = self.basic_auth.to_dict()
 
-        ssh_keypair: Union[Unset, Dict[str, Any]] = UNSET
+        ssh_keypair: dict[str, Any] | Unset = UNSET
         if not isinstance(self.ssh_keypair, Unset):
             ssh_keypair = self.ssh_keypair.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if basic_auth is not UNSET:
@@ -45,20 +48,20 @@ class GitCredentials:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.https_basic_auth import HTTPSBasicAuth
         from ..models.ssh_key_pair import SSHKeyPair
 
-        d = src_dict.copy()
+        d = {k: v for k, v in src_dict.items() if v is not None}
         _basic_auth = d.pop("basicAuth", UNSET)
-        basic_auth: Union[Unset, HTTPSBasicAuth]
+        basic_auth: HTTPSBasicAuth | Unset
         if isinstance(_basic_auth, Unset):
             basic_auth = UNSET
         else:
             basic_auth = HTTPSBasicAuth.from_dict(_basic_auth)
 
         _ssh_keypair = d.pop("sshKeypair", UNSET)
-        ssh_keypair: Union[Unset, SSHKeyPair]
+        ssh_keypair: SSHKeyPair | Unset
         if isinstance(_ssh_keypair, Unset):
             ssh_keypair = UNSET
         else:
@@ -73,7 +76,7 @@ class GitCredentials:
         return git_credentials
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

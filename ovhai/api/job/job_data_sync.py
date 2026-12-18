@@ -1,5 +1,7 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
+from uuid import UUID
 
 import httpx
 
@@ -11,38 +13,44 @@ from ...ovhai_types import Response
 
 
 def _get_kwargs(
-    job_id: str,
+    job_id: UUID,
     *,
     body: DataSyncSpec,
-) -> Dict[str, Any]:
-    headers: Dict[str, Any] = {}
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "post",
-        "url": f"/v1/job/{job_id}/datasync",
+        "url": "/v1/job/{job_id}/datasync".format(
+            job_id=quote(str(job_id), safe=""),
+        ),
     }
 
-    _body = body.to_dict()
+    _kwargs["json"] = body.to_dict()
 
-    _kwargs["json"] = _body
     headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
     return _kwargs
 
 
-def _parse_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> Optional[DataSync]:
-    if response.status_code == HTTPStatus.OK:
+def _parse_response(
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> DataSync | None:
+    if response.status_code == 200:
         response_200 = DataSync.from_dict(response.json())
 
         return response_200
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> Response[DataSync]:
+def _build_response(
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[DataSync]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -52,15 +60,15 @@ def _build_response(*, client: Union[AuthenticatedClient, Client], response: htt
 
 
 def sync_detailed(
-    job_id: str,
+    job_id: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: DataSyncSpec,
 ) -> Response[DataSync]:
     """Initiate a Data Synchronization on a running job
 
     Args:
-        job_id (str):
+        job_id (UUID):
         body (DataSyncSpec):
 
     Raises:
@@ -84,15 +92,15 @@ def sync_detailed(
 
 
 def sync(
-    job_id: str,
+    job_id: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: DataSyncSpec,
-) -> Optional[DataSync]:
+) -> DataSync | None:
     """Initiate a Data Synchronization on a running job
 
     Args:
-        job_id (str):
+        job_id (UUID):
         body (DataSyncSpec):
 
     Raises:
@@ -111,15 +119,15 @@ def sync(
 
 
 async def asyncio_detailed(
-    job_id: str,
+    job_id: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: DataSyncSpec,
 ) -> Response[DataSync]:
     """Initiate a Data Synchronization on a running job
 
     Args:
-        job_id (str):
+        job_id (UUID):
         body (DataSyncSpec):
 
     Raises:
@@ -141,15 +149,15 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    job_id: str,
+    job_id: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: DataSyncSpec,
-) -> Optional[DataSync]:
+) -> DataSync | None:
     """Initiate a Data Synchronization on a running job
 
     Args:
-        job_id (str):
+        job_id (UUID):
         body (DataSyncSpec):
 
     Raises:

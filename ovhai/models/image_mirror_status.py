@@ -1,11 +1,11 @@
-import datetime
-from typing import Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
-from ..models.image_mirror_state import ImageMirrorState
 from ..ovhai_types import UNSET, Unset
 
 T = TypeVar("T", bound="ImageMirrorStatus")
@@ -15,60 +15,52 @@ T = TypeVar("T", bound="ImageMirrorStatus")
 class ImageMirrorStatus:
     """
     Attributes:
-        done_at (Union[None, Unset, datetime.datetime]):
-        failure_reason (Union[None, Unset, str]):
-        last_done_at (Union[None, Unset, datetime.datetime]):
-        retries_count (Union[Unset, int]):
-        started_at (Union[None, Unset, datetime.datetime]):
-        state (Union[Unset, ImageMirrorState]):
+        done_at (None | str | Unset): Mirroring completion date
+        failure_reason (None | str | Unset): Mirroring failure reason
+        last_done_at (None | str | Unset): Last mirroring completion date
+        retries_count (str | Unset): Mirroring retries count
+        started_at (None | str | Unset): Mirroring startup date
+        state (str | Unset): Mirroring state Example: PENDING.
     """
 
-    done_at: Union[None, Unset, datetime.datetime] = UNSET
-    failure_reason: Union[None, Unset, str] = UNSET
-    last_done_at: Union[None, Unset, datetime.datetime] = UNSET
-    retries_count: Union[Unset, int] = UNSET
-    started_at: Union[None, Unset, datetime.datetime] = UNSET
-    state: Union[Unset, ImageMirrorState] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    done_at: None | str | Unset = UNSET
+    failure_reason: None | str | Unset = UNSET
+    last_done_at: None | str | Unset = UNSET
+    retries_count: str | Unset = UNSET
+    started_at: None | str | Unset = UNSET
+    state: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        done_at: Union[None, Unset, str]
+    def to_dict(self) -> dict[str, Any]:
+        done_at: None | str | Unset
         if isinstance(self.done_at, Unset):
             done_at = UNSET
-        elif isinstance(self.done_at, datetime.datetime):
-            done_at = self.done_at.isoformat()
         else:
             done_at = self.done_at
 
-        failure_reason: Union[None, Unset, str]
+        failure_reason: None | str | Unset
         if isinstance(self.failure_reason, Unset):
             failure_reason = UNSET
         else:
             failure_reason = self.failure_reason
 
-        last_done_at: Union[None, Unset, str]
+        last_done_at: None | str | Unset
         if isinstance(self.last_done_at, Unset):
             last_done_at = UNSET
-        elif isinstance(self.last_done_at, datetime.datetime):
-            last_done_at = self.last_done_at.isoformat()
         else:
             last_done_at = self.last_done_at
 
         retries_count = self.retries_count
 
-        started_at: Union[None, Unset, str]
+        started_at: None | str | Unset
         if isinstance(self.started_at, Unset):
             started_at = UNSET
-        elif isinstance(self.started_at, datetime.datetime):
-            started_at = self.started_at.isoformat()
         else:
             started_at = self.started_at
 
-        state: Union[Unset, str] = UNSET
-        if not isinstance(self.state, Unset):
-            state = self.state.value
+        state = self.state
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if done_at is not UNSET:
@@ -87,77 +79,48 @@ class ImageMirrorStatus:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = {k: v for k, v in src_dict.items() if v is not None}
 
-        def _parse_done_at(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_done_at(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                done_at_type_0 = isoparse(data)
-
-                return done_at_type_0
-            except:  # noqa: E722
-                pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(None | str | Unset, data)
 
         done_at = _parse_done_at(d.pop("doneAt", UNSET))
 
-        def _parse_failure_reason(data: object) -> Union[None, Unset, str]:
+        def _parse_failure_reason(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         failure_reason = _parse_failure_reason(d.pop("failureReason", UNSET))
 
-        def _parse_last_done_at(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_last_done_at(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                last_done_at_type_0 = isoparse(data)
-
-                return last_done_at_type_0
-            except:  # noqa: E722
-                pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(None | str | Unset, data)
 
         last_done_at = _parse_last_done_at(d.pop("lastDoneAt", UNSET))
 
         retries_count = d.pop("retriesCount", UNSET)
 
-        def _parse_started_at(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_started_at(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                started_at_type_0 = isoparse(data)
-
-                return started_at_type_0
-            except:  # noqa: E722
-                pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(None | str | Unset, data)
 
         started_at = _parse_started_at(d.pop("startedAt", UNSET))
 
-        _state = d.pop("state", UNSET)
-        state: Union[Unset, ImageMirrorState]
-        if isinstance(_state, Unset):
-            state = UNSET
-        else:
-            state = ImageMirrorState(_state)
+        state = d.pop("state", UNSET)
 
         image_mirror_status = cls(
             done_at=done_at,
@@ -172,7 +135,7 @@ class ImageMirrorStatus:
         return image_mirror_status
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

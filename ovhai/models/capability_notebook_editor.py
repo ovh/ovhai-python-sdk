@@ -1,4 +1,7 @@
-from typing import Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -12,36 +15,36 @@ T = TypeVar("T", bound="CapabilityNotebookEditor")
 class CapabilityNotebookEditor:
     """
     Attributes:
-        description (Union[Unset, str]): Short description of the editor Example: JupyterLab is a web-based interactive
+        description (str | Unset): Short description of the editor Example: JupyterLab is a web-based interactive
             development environment.
-        doc_url (Union[Unset, str]): URL toward editor documentation Example:
-            https://jupyterlab.readthedocs.io/en/stable/.
-        id (Union[Unset, str]): unique editor id Example: jupyterlab.
-        incompatible_with (Union[Unset, List[str]]):
-        logo_url (Union[Unset, str]):  url toward the logo that illustrates the editor
-        name (Union[Unset, str]): Name of the editor Example: JupyterLab.
-        probe_path (Union[Unset, str]):
-        version (Union[Unset, str]): Current version of the editor Example: 1.0.
+        doc_url (str | Unset): URL toward editor documentation Example: https://jupyterlab.readthedocs.io/en/stable/.
+        id (str | Unset): unique editor id Example: jupyterlab.
+        incompatible_with (list[str] | Unset):
+        logo_url (str | Unset):  url toward the logo to illustrate the editor Example:
+            https://storage.gra.cloud.ovh.net/v1/AUTH_00000000000000000000000000000000/logo/jupyter.png.
+        name (str | Unset): Name of the editor Example: JupyterLab.
+        probe_path (str | Unset):
+        version (str | Unset): Current version of the editor Example: 1.0.
     """
 
-    description: Union[Unset, str] = UNSET
-    doc_url: Union[Unset, str] = UNSET
-    id: Union[Unset, str] = UNSET
-    incompatible_with: Union[Unset, List[str]] = UNSET
-    logo_url: Union[Unset, str] = UNSET
-    name: Union[Unset, str] = UNSET
-    probe_path: Union[Unset, str] = UNSET
-    version: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    description: str | Unset = UNSET
+    doc_url: str | Unset = UNSET
+    id: str | Unset = UNSET
+    incompatible_with: list[str] | Unset = UNSET
+    logo_url: str | Unset = UNSET
+    name: str | Unset = UNSET
+    probe_path: str | Unset = UNSET
+    version: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         description = self.description
 
         doc_url = self.doc_url
 
         id = self.id
 
-        incompatible_with: Union[Unset, List[str]] = UNSET
+        incompatible_with: list[str] | Unset = UNSET
         if not isinstance(self.incompatible_with, Unset):
             incompatible_with = self.incompatible_with
 
@@ -53,7 +56,7 @@ class CapabilityNotebookEditor:
 
         version = self.version
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if description is not UNSET:
@@ -76,15 +79,15 @@ class CapabilityNotebookEditor:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = {k: v for k, v in src_dict.items() if v is not None}
         description = d.pop("description", UNSET)
 
         doc_url = d.pop("docUrl", UNSET)
 
         id = d.pop("id", UNSET)
 
-        incompatible_with = cast(List[str], d.pop("incompatibleWith", UNSET))
+        incompatible_with = cast(list[str], d.pop("incompatibleWith", UNSET))
 
         logo_url = d.pop("logoUrl", UNSET)
 
@@ -109,7 +112,7 @@ class CapabilityNotebookEditor:
         return capability_notebook_editor
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

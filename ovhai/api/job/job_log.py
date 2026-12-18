@@ -1,22 +1,27 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any, cast
+from urllib.parse import quote
+from uuid import UUID
 
 import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.error import Error
 from ...ovhai_types import UNSET, Response, Unset
 
 
 def _get_kwargs(
-    id: str,
+    id: UUID,
     *,
-    page: Union[Unset, int] = UNSET,
-    size: Union[Unset, int] = UNSET,
-    follow: Union[Unset, bool] = UNSET,
-    tail: Union[Unset, int] = UNSET,
-) -> Dict[str, Any]:
-    params: Dict[str, Any] = {}
+    page: int | Unset = UNSET,
+    size: int | Unset = UNSET,
+    follow: bool | Unset = UNSET,
+    tail: int | Unset = UNSET,
+    order: str | Unset = UNSET,
+    since: str | Unset = UNSET,
+) -> dict[str, Any]:
+    params: dict[str, Any] = {}
 
     params["page"] = page
 
@@ -26,35 +31,59 @@ def _get_kwargs(
 
     params["tail"] = tail
 
+    params["order"] = order
+
+    params["since"] = since
+
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "get",
-        "url": f"/v1/job/{id}/log",
+        "url": "/v1/job/{id}/log".format(
+            id=quote(str(id), safe=""),
+        ),
         "params": params,
     }
 
     return _kwargs
 
 
-def _parse_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> Optional[Any]:
-    if response.status_code == HTTPStatus.OK:
-        return None
-    if response.status_code == HTTPStatus.BAD_REQUEST:
-        return None
-    if response.status_code == HTTPStatus.UNAUTHORIZED:
-        return None
-    if response.status_code == HTTPStatus.FORBIDDEN:
-        return None
-    if response.status_code == HTTPStatus.NOT_FOUND:
-        return None
+def _parse_response(
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Any | Error | None:
+    if response.status_code == 200:
+        response_200 = cast(Any, None)
+        return response_200
+
+    if response.status_code == 400:
+        response_400 = Error.from_dict(response.json())
+
+        return response_400
+
+    if response.status_code == 401:
+        response_401 = Error.from_dict(response.json())
+
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = Error.from_dict(response.json())
+
+        return response_403
+
+    if response.status_code == 404:
+        response_404 = Error.from_dict(response.json())
+
+        return response_404
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> Response[Any]:
+def _build_response(
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[Any | Error]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -64,29 +93,33 @@ def _build_response(*, client: Union[AuthenticatedClient, Client], response: htt
 
 
 def sync_detailed(
-    id: str,
+    id: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    page: Union[Unset, int] = UNSET,
-    size: Union[Unset, int] = UNSET,
-    follow: Union[Unset, bool] = UNSET,
-    tail: Union[Unset, int] = UNSET,
-) -> Response[Any]:
+    client: AuthenticatedClient | Client,
+    page: int | Unset = UNSET,
+    size: int | Unset = UNSET,
+    follow: bool | Unset = UNSET,
+    tail: int | Unset = UNSET,
+    order: str | Unset = UNSET,
+    since: str | Unset = UNSET,
+) -> Response[Any | Error]:
     """Retrieve job logs
 
     Args:
-        id (str):
-        page (Union[Unset, int]):
-        size (Union[Unset, int]):
-        follow (Union[Unset, bool]):
-        tail (Union[Unset, int]):
+        id (UUID):
+        page (int | Unset):
+        size (int | Unset):
+        follow (bool | Unset):
+        tail (int | Unset):
+        order (str | Unset):
+        since (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any]
+        Response[Any | Error]
     """
 
     kwargs = _get_kwargs(
@@ -95,6 +128,8 @@ def sync_detailed(
         size=size,
         follow=follow,
         tail=tail,
+        order=order,
+        since=since,
     )
 
     response = client.get_httpx_client().request(
@@ -104,30 +139,76 @@ def sync_detailed(
     return _build_response(client=client, response=response)
 
 
-async def asyncio_detailed(
-    id: str,
+def sync(
+    id: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-    page: Union[Unset, int] = UNSET,
-    size: Union[Unset, int] = UNSET,
-    follow: Union[Unset, bool] = UNSET,
-    tail: Union[Unset, int] = UNSET,
-) -> Response[Any]:
+    client: AuthenticatedClient | Client,
+    page: int | Unset = UNSET,
+    size: int | Unset = UNSET,
+    follow: bool | Unset = UNSET,
+    tail: int | Unset = UNSET,
+    order: str | Unset = UNSET,
+    since: str | Unset = UNSET,
+) -> Any | Error | None:
     """Retrieve job logs
 
     Args:
-        id (str):
-        page (Union[Unset, int]):
-        size (Union[Unset, int]):
-        follow (Union[Unset, bool]):
-        tail (Union[Unset, int]):
+        id (UUID):
+        page (int | Unset):
+        size (int | Unset):
+        follow (bool | Unset):
+        tail (int | Unset):
+        order (str | Unset):
+        since (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any]
+        Any | Error
+    """
+
+    return sync_detailed(
+        id=id,
+        client=client,
+        page=page,
+        size=size,
+        follow=follow,
+        tail=tail,
+        order=order,
+        since=since,
+    ).parsed
+
+
+async def asyncio_detailed(
+    id: UUID,
+    *,
+    client: AuthenticatedClient | Client,
+    page: int | Unset = UNSET,
+    size: int | Unset = UNSET,
+    follow: bool | Unset = UNSET,
+    tail: int | Unset = UNSET,
+    order: str | Unset = UNSET,
+    since: str | Unset = UNSET,
+) -> Response[Any | Error]:
+    """Retrieve job logs
+
+    Args:
+        id (UUID):
+        page (int | Unset):
+        size (int | Unset):
+        follow (bool | Unset):
+        tail (int | Unset):
+        order (str | Unset):
+        since (str | Unset):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[Any | Error]
     """
 
     kwargs = _get_kwargs(
@@ -136,8 +217,54 @@ async def asyncio_detailed(
         size=size,
         follow=follow,
         tail=tail,
+        order=order,
+        since=since,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
 
     return _build_response(client=client, response=response)
+
+
+async def asyncio(
+    id: UUID,
+    *,
+    client: AuthenticatedClient | Client,
+    page: int | Unset = UNSET,
+    size: int | Unset = UNSET,
+    follow: bool | Unset = UNSET,
+    tail: int | Unset = UNSET,
+    order: str | Unset = UNSET,
+    since: str | Unset = UNSET,
+) -> Any | Error | None:
+    """Retrieve job logs
+
+    Args:
+        id (UUID):
+        page (int | Unset):
+        size (int | Unset):
+        follow (bool | Unset):
+        tail (int | Unset):
+        order (str | Unset):
+        since (str | Unset):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Any | Error
+    """
+
+    return (
+        await asyncio_detailed(
+            id=id,
+            client=client,
+            page=page,
+            size=size,
+            follow=follow,
+            tail=tail,
+            order=order,
+            since=since,
+        )
+    ).parsed

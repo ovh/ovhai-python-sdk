@@ -1,4 +1,7 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -12,20 +15,28 @@ T = TypeVar("T", bound="SSHKeyPair")
 class SSHKeyPair:
     """
     Attributes:
-        private_key (Union[Unset, str]):
-        public_key (Union[Unset, str]):
+        private_key (None | str | Unset):
+        public_key (None | str | Unset):
     """
 
-    private_key: Union[Unset, str] = UNSET
-    public_key: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    private_key: None | str | Unset = UNSET
+    public_key: None | str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        private_key = self.private_key
+    def to_dict(self) -> dict[str, Any]:
+        private_key: None | str | Unset
+        if isinstance(self.private_key, Unset):
+            private_key = UNSET
+        else:
+            private_key = self.private_key
 
-        public_key = self.public_key
+        public_key: None | str | Unset
+        if isinstance(self.public_key, Unset):
+            public_key = UNSET
+        else:
+            public_key = self.public_key
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if private_key is not UNSET:
@@ -36,11 +47,26 @@ class SSHKeyPair:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
-        private_key = d.pop("privateKey", UNSET)
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = {k: v for k, v in src_dict.items() if v is not None}
 
-        public_key = d.pop("publicKey", UNSET)
+        def _parse_private_key(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        private_key = _parse_private_key(d.pop("privateKey", UNSET))
+
+        def _parse_public_key(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        public_key = _parse_public_key(d.pop("publicKey", UNSET))
 
         ssh_key_pair = cls(
             private_key=private_key,
@@ -51,7 +77,7 @@ class SSHKeyPair:
         return ssh_key_pair
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

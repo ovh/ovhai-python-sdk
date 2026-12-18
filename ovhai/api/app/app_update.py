@@ -1,5 +1,7 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union, cast
+from typing import Any
+from urllib.parse import quote
+from uuid import UUID
 
 import httpx
 
@@ -7,24 +9,26 @@ from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.app import App
 from ...models.app_update_request import AppUpdateRequest
+from ...models.error import Error
 from ...ovhai_types import Response
 
 
 def _get_kwargs(
-    id: str,
+    id: UUID,
     *,
     body: AppUpdateRequest,
-) -> Dict[str, Any]:
-    headers: Dict[str, Any] = {}
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "put",
-        "url": f"/v1/app/{id}",
+        "url": "/v1/app/{id}".format(
+            id=quote(str(id), safe=""),
+        ),
     }
 
-    _body = body.to_dict()
+    _kwargs["json"] = body.to_dict()
 
-    _kwargs["json"] = _body
     headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
@@ -32,24 +36,33 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[Union[Any, App]]:
-    if response.status_code == HTTPStatus.OK:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> App | Error | None:
+    if response.status_code == 200:
         response_200 = App.from_dict(response.json())
 
         return response_200
-    if response.status_code == HTTPStatus.BAD_REQUEST:
-        response_400 = cast(Any, None)
+
+    if response.status_code == 400:
+        response_400 = Error.from_dict(response.json())
+
         return response_400
-    if response.status_code == HTTPStatus.UNAUTHORIZED:
-        response_401 = cast(Any, None)
+
+    if response.status_code == 401:
+        response_401 = Error.from_dict(response.json())
+
         return response_401
-    if response.status_code == HTTPStatus.FORBIDDEN:
-        response_403 = cast(Any, None)
+
+    if response.status_code == 403:
+        response_403 = Error.from_dict(response.json())
+
         return response_403
-    if response.status_code == HTTPStatus.NOT_FOUND:
-        response_404 = cast(Any, None)
+
+    if response.status_code == 404:
+        response_404 = Error.from_dict(response.json())
+
         return response_404
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -57,8 +70,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[Any, App]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[App | Error]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -68,15 +81,15 @@ def _build_response(
 
 
 def sync_detailed(
-    id: str,
+    id: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: AppUpdateRequest,
-) -> Response[Union[Any, App]]:
+) -> Response[App | Error]:
     """Update several parts of an app spec
 
     Args:
-        id (str):
+        id (UUID):
         body (AppUpdateRequest):
 
     Raises:
@@ -84,7 +97,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, App]]
+        Response[App | Error]
     """
 
     kwargs = _get_kwargs(
@@ -100,15 +113,15 @@ def sync_detailed(
 
 
 def sync(
-    id: str,
+    id: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: AppUpdateRequest,
-) -> Optional[Union[Any, App]]:
+) -> App | Error | None:
     """Update several parts of an app spec
 
     Args:
-        id (str):
+        id (UUID):
         body (AppUpdateRequest):
 
     Raises:
@@ -116,7 +129,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, App]
+        App | Error
     """
 
     return sync_detailed(
@@ -127,15 +140,15 @@ def sync(
 
 
 async def asyncio_detailed(
-    id: str,
+    id: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: AppUpdateRequest,
-) -> Response[Union[Any, App]]:
+) -> Response[App | Error]:
     """Update several parts of an app spec
 
     Args:
-        id (str):
+        id (UUID):
         body (AppUpdateRequest):
 
     Raises:
@@ -143,7 +156,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, App]]
+        Response[App | Error]
     """
 
     kwargs = _get_kwargs(
@@ -157,15 +170,15 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    id: str,
+    id: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
     body: AppUpdateRequest,
-) -> Optional[Union[Any, App]]:
+) -> App | Error | None:
     """Update several parts of an app spec
 
     Args:
-        id (str):
+        id (UUID):
         body (AppUpdateRequest):
 
     Raises:
@@ -173,7 +186,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, App]
+        App | Error
     """
 
     return (

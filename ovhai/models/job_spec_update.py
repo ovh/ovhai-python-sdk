@@ -1,4 +1,7 @@
-from typing import Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -12,28 +15,28 @@ T = TypeVar("T", bound="JobSpecUpdate")
 class JobSpecUpdate:
     """
     Attributes:
-        timeout (Union[None, Unset, int]): Time in second after the job will shutdown automatically Default: 604800.
-        timeout_auto_restart (Union[None, Unset, bool]): If set to true, the job will be rescheduled after a timeout
+        timeout (None | str | Unset): Time in second after the job will shutdown automatically
+        timeout_auto_restart (bool | None | Unset): If set to true, the job will be rescheduled after a timeout
     """
 
-    timeout: Union[None, Unset, int] = 604800
-    timeout_auto_restart: Union[None, Unset, bool] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    timeout: None | str | Unset = UNSET
+    timeout_auto_restart: bool | None | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        timeout: Union[None, Unset, int]
+    def to_dict(self) -> dict[str, Any]:
+        timeout: None | str | Unset
         if isinstance(self.timeout, Unset):
             timeout = UNSET
         else:
             timeout = self.timeout
 
-        timeout_auto_restart: Union[None, Unset, bool]
+        timeout_auto_restart: bool | None | Unset
         if isinstance(self.timeout_auto_restart, Unset):
             timeout_auto_restart = UNSET
         else:
             timeout_auto_restart = self.timeout_auto_restart
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if timeout is not UNSET:
@@ -44,26 +47,28 @@ class JobSpecUpdate:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = {k: v for k, v in src_dict.items() if v is not None}
 
-        def _parse_timeout(data: object) -> Union[None, Unset, int]:
+        def _parse_timeout(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(None | str | Unset, data)
 
         timeout = _parse_timeout(d.pop("timeout", UNSET))
 
-        def _parse_timeout_auto_restart(data: object) -> Union[None, Unset, bool]:
+        def _parse_timeout_auto_restart(data: object) -> bool | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, bool], data)
+            return cast(bool | None | Unset, data)
 
-        timeout_auto_restart = _parse_timeout_auto_restart(d.pop("timeoutAutoRestart", UNSET))
+        timeout_auto_restart = _parse_timeout_auto_restart(
+            d.pop("timeoutAutoRestart", UNSET)
+        )
 
         job_spec_update = cls(
             timeout=timeout,
@@ -74,7 +79,7 @@ class JobSpecUpdate:
         return job_spec_update
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

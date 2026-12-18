@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Dict, List, Optional, Union
+from typing import Any
 
 import httpx
 
@@ -11,15 +11,15 @@ from ...ovhai_types import UNSET, Response, Unset
 
 def _get_kwargs(
     *,
-    type: Union[Unset, str] = UNSET,
-) -> Dict[str, Any]:
-    params: Dict[str, Any] = {}
+    type_: str | Unset = UNSET,
+) -> dict[str, Any]:
+    params: dict[str, Any] = {}
 
-    params["type"] = type
+    params["type"] = type_
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/v1/capabilities/preset",
         "params": params,
@@ -29,9 +29,9 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[List["Preset"]]:
-    if response.status_code == HTTPStatus.OK:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> list[Preset] | None:
+    if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
         for response_200_item_data in _response_200:
@@ -40,6 +40,7 @@ def _parse_response(
             response_200.append(response_200_item)
 
         return response_200
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -47,8 +48,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[List["Preset"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[list[Preset]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -59,24 +60,24 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    type: Union[Unset, str] = UNSET,
-) -> Response[List["Preset"]]:
+    client: AuthenticatedClient | Client,
+    type_: str | Unset = UNSET,
+) -> Response[list[Preset]]:
     """Return available presets in the current region
 
     Args:
-        type (Union[Unset, str]):
+        type_ (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[List['Preset']]
+        Response[list[Preset]]
     """
 
     kwargs = _get_kwargs(
-        type=type,
+        type_=type_,
     )
 
     response = client.get_httpx_client().request(
@@ -88,48 +89,48 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-    type: Union[Unset, str] = UNSET,
-) -> Optional[List["Preset"]]:
+    client: AuthenticatedClient | Client,
+    type_: str | Unset = UNSET,
+) -> list[Preset] | None:
     """Return available presets in the current region
 
     Args:
-        type (Union[Unset, str]):
+        type_ (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        List['Preset']
+        list[Preset]
     """
 
     return sync_detailed(
         client=client,
-        type=type,
+        type_=type_,
     ).parsed
 
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    type: Union[Unset, str] = UNSET,
-) -> Response[List["Preset"]]:
+    client: AuthenticatedClient | Client,
+    type_: str | Unset = UNSET,
+) -> Response[list[Preset]]:
     """Return available presets in the current region
 
     Args:
-        type (Union[Unset, str]):
+        type_ (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[List['Preset']]
+        Response[list[Preset]]
     """
 
     kwargs = _get_kwargs(
-        type=type,
+        type_=type_,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -139,25 +140,25 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-    type: Union[Unset, str] = UNSET,
-) -> Optional[List["Preset"]]:
+    client: AuthenticatedClient | Client,
+    type_: str | Unset = UNSET,
+) -> list[Preset] | None:
     """Return available presets in the current region
 
     Args:
-        type (Union[Unset, str]):
+        type_ (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        List['Preset']
+        list[Preset]
     """
 
     return (
         await asyncio_detailed(
             client=client,
-            type=type,
+            type_=type_,
         )
     ).parsed

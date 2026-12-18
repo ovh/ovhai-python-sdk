@@ -1,4 +1,7 @@
-from typing import Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -12,53 +15,61 @@ T = TypeVar("T", bound="Resources")
 class Resources:
     """
     Attributes:
-        cpu (Union[Unset, int]): Count of CPU
-        ephemeral_storage (Union[Unset, int]): Ephemeral Storage available in the job in bytes Example: 42949672960.
-        flavor (Union[Unset, str]): id of the flavor you want to use. Full list by running 'ovhai capabilities flavor
-            list' Example: ai1-1-gpu.
-        gpu (Union[Unset, int]): Count of GPU
-        gpu_brand (Union[None, Unset, str]):  Example: NVIDIA.
-        gpu_memory (Union[None, Unset, int]): GPU memory in bytes Example: 34359738368.
-        gpu_model (Union[None, Unset, str]):  Example: Tesla-V100S.
-        memory (Union[Unset, int]): Memory in bytes Example: 42949672960.
-        private_network (Union[Unset, int]): private network bandwidth in bytes/per sec Example: 1500000000.
-        public_network (Union[Unset, int]): public network bandwidth in bytes/per sec Example: 1500000000.
+        cpu (int | Unset): Count of CPU
+        ephemeral_storage (str | Unset): Ephemeral Storage available in the job in bytes Example: 42949672960.
+        flavor (str | Unset): id of the flavor you want to use. Full list by running 'ovhai capabilities flavor list'
+            Example: ai1-1-gpu.
+        flavor_count (int | None | Unset): Number of desired units of the chosen flavor
+        gpu (int | Unset): Count of GPU
+        gpu_brand (None | str | Unset):  Example: NVIDIA.
+        gpu_memory (None | str | Unset): GPU memory in bytes Example: 34359738368.
+        gpu_model (None | str | Unset):  Example: Tesla-V100S.
+        memory (str | Unset): Memory in bytes Example: 42949672960.
+        private_network (str | Unset): private network bandwidth in bytes/per sec Example: 1500000000.
+        public_network (str | Unset): public network bandwidth in bytes/per sec Example: 1500000000.
     """
 
-    cpu: Union[Unset, int] = UNSET
-    ephemeral_storage: Union[Unset, int] = UNSET
-    flavor: Union[Unset, str] = UNSET
-    gpu: Union[Unset, int] = UNSET
-    gpu_brand: Union[None, Unset, str] = UNSET
-    gpu_memory: Union[None, Unset, int] = UNSET
-    gpu_model: Union[None, Unset, str] = UNSET
-    memory: Union[Unset, int] = UNSET
-    private_network: Union[Unset, int] = UNSET
-    public_network: Union[Unset, int] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    cpu: int | Unset = UNSET
+    ephemeral_storage: str | Unset = UNSET
+    flavor: str | Unset = UNSET
+    flavor_count: int | None | Unset = UNSET
+    gpu: int | Unset = UNSET
+    gpu_brand: None | str | Unset = UNSET
+    gpu_memory: None | str | Unset = UNSET
+    gpu_model: None | str | Unset = UNSET
+    memory: str | Unset = UNSET
+    private_network: str | Unset = UNSET
+    public_network: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         cpu = self.cpu
 
         ephemeral_storage = self.ephemeral_storage
 
         flavor = self.flavor
 
+        flavor_count: int | None | Unset
+        if isinstance(self.flavor_count, Unset):
+            flavor_count = UNSET
+        else:
+            flavor_count = self.flavor_count
+
         gpu = self.gpu
 
-        gpu_brand: Union[None, Unset, str]
+        gpu_brand: None | str | Unset
         if isinstance(self.gpu_brand, Unset):
             gpu_brand = UNSET
         else:
             gpu_brand = self.gpu_brand
 
-        gpu_memory: Union[None, Unset, int]
+        gpu_memory: None | str | Unset
         if isinstance(self.gpu_memory, Unset):
             gpu_memory = UNSET
         else:
             gpu_memory = self.gpu_memory
 
-        gpu_model: Union[None, Unset, str]
+        gpu_model: None | str | Unset
         if isinstance(self.gpu_model, Unset):
             gpu_model = UNSET
         else:
@@ -70,7 +81,7 @@ class Resources:
 
         public_network = self.public_network
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if cpu is not UNSET:
@@ -79,6 +90,8 @@ class Resources:
             field_dict["ephemeralStorage"] = ephemeral_storage
         if flavor is not UNSET:
             field_dict["flavor"] = flavor
+        if flavor_count is not UNSET:
+            field_dict["flavorCount"] = flavor_count
         if gpu is not UNSET:
             field_dict["gpu"] = gpu
         if gpu_brand is not UNSET:
@@ -97,40 +110,49 @@ class Resources:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = {k: v for k, v in src_dict.items() if v is not None}
         cpu = d.pop("cpu", UNSET)
 
         ephemeral_storage = d.pop("ephemeralStorage", UNSET)
 
         flavor = d.pop("flavor", UNSET)
 
-        gpu = d.pop("gpu", UNSET)
-
-        def _parse_gpu_brand(data: object) -> Union[None, Unset, str]:
+        def _parse_flavor_count(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(int | None | Unset, data)
+
+        flavor_count = _parse_flavor_count(d.pop("flavorCount", UNSET))
+
+        gpu = d.pop("gpu", UNSET)
+
+        def _parse_gpu_brand(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
         gpu_brand = _parse_gpu_brand(d.pop("gpuBrand", UNSET))
 
-        def _parse_gpu_memory(data: object) -> Union[None, Unset, int]:
+        def _parse_gpu_memory(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(None | str | Unset, data)
 
         gpu_memory = _parse_gpu_memory(d.pop("gpuMemory", UNSET))
 
-        def _parse_gpu_model(data: object) -> Union[None, Unset, str]:
+        def _parse_gpu_model(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         gpu_model = _parse_gpu_model(d.pop("gpuModel", UNSET))
 
@@ -144,6 +166,7 @@ class Resources:
             cpu=cpu,
             ephemeral_storage=ephemeral_storage,
             flavor=flavor,
+            flavor_count=flavor_count,
             gpu=gpu,
             gpu_brand=gpu_brand,
             gpu_memory=gpu_memory,
@@ -157,7 +180,7 @@ class Resources:
         return resources
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

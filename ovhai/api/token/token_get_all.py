@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
 
 import httpx
 
@@ -11,19 +11,19 @@ from ...ovhai_types import UNSET, Response, Unset
 
 def _get_kwargs(
     *,
-    page: Union[None, Unset, int] = UNSET,
-    size: Union[None, Unset, int] = UNSET,
-) -> Dict[str, Any]:
-    params: Dict[str, Any] = {}
+    page: int | None | Unset = UNSET,
+    size: int | None | Unset = UNSET,
+) -> dict[str, Any]:
+    params: dict[str, Any] = {}
 
-    json_page: Union[None, Unset, int]
+    json_page: int | None | Unset
     if isinstance(page, Unset):
         json_page = UNSET
     else:
         json_page = page
     params["page"] = json_page
 
-    json_size: Union[None, Unset, int]
+    json_size: int | None | Unset
     if isinstance(size, Unset):
         json_size = UNSET
     else:
@@ -32,7 +32,7 @@ def _get_kwargs(
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/v1/token",
         "params": params,
@@ -41,18 +41,23 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> Optional[TokenList]:
-    if response.status_code == HTTPStatus.OK:
+def _parse_response(
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> TokenList | None:
+    if response.status_code == 200:
         response_200 = TokenList.from_dict(response.json())
 
         return response_200
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> Response[TokenList]:
+def _build_response(
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[TokenList]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -63,15 +68,15 @@ def _build_response(*, client: Union[AuthenticatedClient, Client], response: htt
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    page: Union[None, Unset, int] = UNSET,
-    size: Union[None, Unset, int] = UNSET,
+    client: AuthenticatedClient | Client,
+    page: int | None | Unset = UNSET,
+    size: int | None | Unset = UNSET,
 ) -> Response[TokenList]:
     """Paginated list of AI access tokens
 
     Args:
-        page (Union[None, Unset, int]): page index in the result set
-        size (Union[None, Unset, int]): page size
+        page (int | None | Unset): page index in the result set
+        size (int | None | Unset): page size
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -95,15 +100,15 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-    page: Union[None, Unset, int] = UNSET,
-    size: Union[None, Unset, int] = UNSET,
-) -> Optional[TokenList]:
+    client: AuthenticatedClient | Client,
+    page: int | None | Unset = UNSET,
+    size: int | None | Unset = UNSET,
+) -> TokenList | None:
     """Paginated list of AI access tokens
 
     Args:
-        page (Union[None, Unset, int]): page index in the result set
-        size (Union[None, Unset, int]): page size
+        page (int | None | Unset): page index in the result set
+        size (int | None | Unset): page size
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -122,15 +127,15 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    page: Union[None, Unset, int] = UNSET,
-    size: Union[None, Unset, int] = UNSET,
+    client: AuthenticatedClient | Client,
+    page: int | None | Unset = UNSET,
+    size: int | None | Unset = UNSET,
 ) -> Response[TokenList]:
     """Paginated list of AI access tokens
 
     Args:
-        page (Union[None, Unset, int]): page index in the result set
-        size (Union[None, Unset, int]): page size
+        page (int | None | Unset): page index in the result set
+        size (int | None | Unset): page size
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -152,15 +157,15 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-    page: Union[None, Unset, int] = UNSET,
-    size: Union[None, Unset, int] = UNSET,
-) -> Optional[TokenList]:
+    client: AuthenticatedClient | Client,
+    page: int | None | Unset = UNSET,
+    size: int | None | Unset = UNSET,
+) -> TokenList | None:
     """Paginated list of AI access tokens
 
     Args:
-        page (Union[None, Unset, int]): page index in the result set
-        size (Union[None, Unset, int]): page size
+        page (int | None | Unset): page index in the result set
+        size (int | None | Unset): page size
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

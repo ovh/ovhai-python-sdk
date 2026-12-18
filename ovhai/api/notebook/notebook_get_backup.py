@@ -1,42 +1,55 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union, cast
+from typing import Any
+from urllib.parse import quote
+from uuid import UUID
 
 import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.error import Error
 from ...models.notebook_backup import NotebookBackup
 from ...ovhai_types import Response
 
 
 def _get_kwargs(
-    id: str,
-    backup_id: str,
-) -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+    id: UUID,
+    backup_id: UUID,
+) -> dict[str, Any]:
+    _kwargs: dict[str, Any] = {
         "method": "get",
-        "url": f"/v1/notebook/{id}/backup/{backup_id}",
+        "url": "/v1/notebook/{id}/backup/{backup_id}".format(
+            id=quote(str(id), safe=""),
+            backup_id=quote(str(backup_id), safe=""),
+        ),
     }
 
     return _kwargs
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[Union[Any, NotebookBackup]]:
-    if response.status_code == HTTPStatus.OK:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Error | NotebookBackup | None:
+    if response.status_code == 200:
         response_200 = NotebookBackup.from_dict(response.json())
 
         return response_200
-    if response.status_code == HTTPStatus.BAD_REQUEST:
-        response_400 = cast(Any, None)
+
+    if response.status_code == 400:
+        response_400 = Error.from_dict(response.json())
+
         return response_400
-    if response.status_code == HTTPStatus.UNAUTHORIZED:
-        response_401 = cast(Any, None)
+
+    if response.status_code == 401:
+        response_401 = Error.from_dict(response.json())
+
         return response_401
-    if response.status_code == HTTPStatus.FORBIDDEN:
-        response_403 = cast(Any, None)
+
+    if response.status_code == 403:
+        response_403 = Error.from_dict(response.json())
+
         return response_403
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -44,8 +57,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[Any, NotebookBackup]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[Error | NotebookBackup]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -55,23 +68,23 @@ def _build_response(
 
 
 def sync_detailed(
-    id: str,
-    backup_id: str,
+    id: UUID,
+    backup_id: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[Union[Any, NotebookBackup]]:
+    client: AuthenticatedClient | Client,
+) -> Response[Error | NotebookBackup]:
     """Get notebook backup information
 
     Args:
-        id (str):
-        backup_id (str):
+        id (UUID):
+        backup_id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, NotebookBackup]]
+        Response[Error | NotebookBackup]
     """
 
     kwargs = _get_kwargs(
@@ -87,23 +100,23 @@ def sync_detailed(
 
 
 def sync(
-    id: str,
-    backup_id: str,
+    id: UUID,
+    backup_id: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[Union[Any, NotebookBackup]]:
+    client: AuthenticatedClient | Client,
+) -> Error | NotebookBackup | None:
     """Get notebook backup information
 
     Args:
-        id (str):
-        backup_id (str):
+        id (UUID):
+        backup_id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, NotebookBackup]
+        Error | NotebookBackup
     """
 
     return sync_detailed(
@@ -114,23 +127,23 @@ def sync(
 
 
 async def asyncio_detailed(
-    id: str,
-    backup_id: str,
+    id: UUID,
+    backup_id: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[Union[Any, NotebookBackup]]:
+    client: AuthenticatedClient | Client,
+) -> Response[Error | NotebookBackup]:
     """Get notebook backup information
 
     Args:
-        id (str):
-        backup_id (str):
+        id (UUID):
+        backup_id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, NotebookBackup]]
+        Response[Error | NotebookBackup]
     """
 
     kwargs = _get_kwargs(
@@ -144,23 +157,23 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    id: str,
-    backup_id: str,
+    id: UUID,
+    backup_id: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[Union[Any, NotebookBackup]]:
+    client: AuthenticatedClient | Client,
+) -> Error | NotebookBackup | None:
     """Get notebook backup information
 
     Args:
-        id (str):
-        backup_id (str):
+        id (UUID):
+        backup_id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, NotebookBackup]
+        Error | NotebookBackup
     """
 
     return (

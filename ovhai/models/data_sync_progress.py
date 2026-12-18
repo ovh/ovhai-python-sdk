@@ -1,10 +1,15 @@
+from __future__ import annotations
+
 import datetime
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 from dateutil.parser import isoparse
 
+from ..models.data_sync_progress_direction import DataSyncProgressDirection
 from ..ovhai_types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -20,92 +25,118 @@ T = TypeVar("T", bound="DataSyncProgress")
 class DataSyncProgress:
     """
     Attributes:
-        app_volume (Union[Unset, Volume]):
-        completed (Union[Unset, int]):
-        created_at (Union[Unset, datetime.datetime]):
-        data_sync_id (Union[Unset, str]):
-        deleted (Union[Unset, int]):
-        direction (Union[Unset, str]):
-        eta (Union[Unset, int]): ETA in second. Deprecated
-        failed (Union[Unset, int]):
-        id (Union[Unset, str]):
-        info (Union[Unset, str]):  Example: container@GRA.
-        job_volume (Union[Unset, Volume]):
-        notebook_volume (Union[Unset, Volume]):
-        processed (Union[Unset, int]):
-        reason (Union[Unset, Info]):
-        shutdown (Union[None, Unset, str]):
-        skipped (Union[Unset, int]):
-        state (Union[Unset, str]):
-        total (Union[Unset, int]):
-        transferred_bytes (Union[Unset, int]):
-        updated_at (Union[Unset, datetime.datetime]):
-        volume_status (Union[Unset, VolumeStatus]):
+        app_volume (None | Unset | Volume):
+        completed (str | Unset):  Example: 2.
+        created_at (datetime.datetime | Unset):
+        data_sync_id (UUID | Unset):
+        deleted (str | Unset):  Example: 4.
+        direction (DataSyncProgressDirection | Unset): direction of data synchronisation
+        errors (list[str] | Unset):
+        eta (str | Unset): ETA in second. Deprecated Example: 7.
+        failed (str | Unset):  Example: 1.
+        id (UUID | Unset):
+        info (str | Unset):  Example: container@GRA.
+        job_volume (None | Unset | Volume):
+        notebook_volume (None | Unset | Volume):
+        processed (str | Unset):  Example: 1.
+        reason (Info | Unset):
+        shutdown (None | str | Unset):
+        skipped (str | Unset):  Example: 1.
+        state (str | Unset):
+        total (str | Unset):  Example: 6.
+        transferred_bytes (str | Unset):  Example: 7.
+        updated_at (datetime.datetime | Unset):
+        volume_status (VolumeStatus | Unset):
     """
 
-    app_volume: Union[Unset, "Volume"] = UNSET
-    completed: Union[Unset, int] = UNSET
-    created_at: Union[Unset, datetime.datetime] = UNSET
-    data_sync_id: Union[Unset, str] = UNSET
-    deleted: Union[Unset, int] = UNSET
-    direction: Union[Unset, str] = UNSET
-    eta: Union[Unset, int] = UNSET
-    failed: Union[Unset, int] = UNSET
-    id: Union[Unset, str] = UNSET
-    info: Union[Unset, str] = UNSET
-    job_volume: Union[Unset, "Volume"] = UNSET
-    notebook_volume: Union[Unset, "Volume"] = UNSET
-    processed: Union[Unset, int] = UNSET
-    reason: Union[Unset, "Info"] = UNSET
-    shutdown: Union[None, Unset, str] = UNSET
-    skipped: Union[Unset, int] = UNSET
-    state: Union[Unset, str] = UNSET
-    total: Union[Unset, int] = UNSET
-    transferred_bytes: Union[Unset, int] = UNSET
-    updated_at: Union[Unset, datetime.datetime] = UNSET
-    volume_status: Union[Unset, "VolumeStatus"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    app_volume: None | Unset | Volume = UNSET
+    completed: str | Unset = UNSET
+    created_at: datetime.datetime | Unset = UNSET
+    data_sync_id: UUID | Unset = UNSET
+    deleted: str | Unset = UNSET
+    direction: DataSyncProgressDirection | Unset = UNSET
+    errors: list[str] | Unset = UNSET
+    eta: str | Unset = UNSET
+    failed: str | Unset = UNSET
+    id: UUID | Unset = UNSET
+    info: str | Unset = UNSET
+    job_volume: None | Unset | Volume = UNSET
+    notebook_volume: None | Unset | Volume = UNSET
+    processed: str | Unset = UNSET
+    reason: Info | Unset = UNSET
+    shutdown: None | str | Unset = UNSET
+    skipped: str | Unset = UNSET
+    state: str | Unset = UNSET
+    total: str | Unset = UNSET
+    transferred_bytes: str | Unset = UNSET
+    updated_at: datetime.datetime | Unset = UNSET
+    volume_status: VolumeStatus | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        app_volume: Union[Unset, Dict[str, Any]] = UNSET
-        if not isinstance(self.app_volume, Unset):
+    def to_dict(self) -> dict[str, Any]:
+        from ..models.volume import Volume
+
+        app_volume: dict[str, Any] | None | Unset
+        if isinstance(self.app_volume, Unset):
+            app_volume = UNSET
+        elif isinstance(self.app_volume, Volume):
             app_volume = self.app_volume.to_dict()
+        else:
+            app_volume = self.app_volume
 
         completed = self.completed
 
-        created_at: Union[Unset, str] = UNSET
+        created_at: str | Unset = UNSET
         if not isinstance(self.created_at, Unset):
             created_at = self.created_at.isoformat()
 
-        data_sync_id = self.data_sync_id
+        data_sync_id: str | Unset = UNSET
+        if not isinstance(self.data_sync_id, Unset):
+            data_sync_id = str(self.data_sync_id)
 
         deleted = self.deleted
 
-        direction = self.direction
+        direction: str | Unset = UNSET
+        if not isinstance(self.direction, Unset):
+            direction = self.direction.value
+
+        errors: list[str] | Unset = UNSET
+        if not isinstance(self.errors, Unset):
+            errors = self.errors
 
         eta = self.eta
 
         failed = self.failed
 
-        id = self.id
+        id: str | Unset = UNSET
+        if not isinstance(self.id, Unset):
+            id = str(self.id)
 
         info = self.info
 
-        job_volume: Union[Unset, Dict[str, Any]] = UNSET
-        if not isinstance(self.job_volume, Unset):
+        job_volume: dict[str, Any] | None | Unset
+        if isinstance(self.job_volume, Unset):
+            job_volume = UNSET
+        elif isinstance(self.job_volume, Volume):
             job_volume = self.job_volume.to_dict()
+        else:
+            job_volume = self.job_volume
 
-        notebook_volume: Union[Unset, Dict[str, Any]] = UNSET
-        if not isinstance(self.notebook_volume, Unset):
+        notebook_volume: dict[str, Any] | None | Unset
+        if isinstance(self.notebook_volume, Unset):
+            notebook_volume = UNSET
+        elif isinstance(self.notebook_volume, Volume):
             notebook_volume = self.notebook_volume.to_dict()
+        else:
+            notebook_volume = self.notebook_volume
 
         processed = self.processed
 
-        reason: Union[Unset, Dict[str, Any]] = UNSET
+        reason: dict[str, Any] | Unset = UNSET
         if not isinstance(self.reason, Unset):
             reason = self.reason.to_dict()
 
-        shutdown: Union[None, Unset, str]
+        shutdown: None | str | Unset
         if isinstance(self.shutdown, Unset):
             shutdown = UNSET
         else:
@@ -119,15 +150,15 @@ class DataSyncProgress:
 
         transferred_bytes = self.transferred_bytes
 
-        updated_at: Union[Unset, str] = UNSET
+        updated_at: str | Unset = UNSET
         if not isinstance(self.updated_at, Unset):
             updated_at = self.updated_at.isoformat()
 
-        volume_status: Union[Unset, Dict[str, Any]] = UNSET
+        volume_status: dict[str, Any] | Unset = UNSET
         if not isinstance(self.volume_status, Unset):
             volume_status = self.volume_status.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if app_volume is not UNSET:
@@ -142,6 +173,8 @@ class DataSyncProgress:
             field_dict["deleted"] = deleted
         if direction is not UNSET:
             field_dict["direction"] = direction
+        if errors is not UNSET:
+            field_dict["errors"] = errors
         if eta is not UNSET:
             field_dict["eta"] = eta
         if failed is not UNSET:
@@ -176,80 +209,119 @@ class DataSyncProgress:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.info import Info
         from ..models.volume import Volume
         from ..models.volume_status import VolumeStatus
 
-        d = src_dict.copy()
-        _app_volume = d.pop("appVolume", UNSET)
-        app_volume: Union[Unset, Volume]
-        if isinstance(_app_volume, Unset):
-            app_volume = UNSET
-        else:
-            if _app_volume is not None:
-                app_volume = Volume.from_dict(_app_volume)
-            else:
-                app_volume = None
+        d = {k: v for k, v in src_dict.items() if v is not None}
+
+        def _parse_app_volume(data: object) -> None | Unset | Volume:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                app_volume_type_1 = Volume.from_dict(data)
+
+                return app_volume_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | Volume, data)
+
+        app_volume = _parse_app_volume(d.pop("appVolume", UNSET))
 
         completed = d.pop("completed", UNSET)
 
         _created_at = d.pop("createdAt", UNSET)
-        created_at: Union[Unset, datetime.datetime]
+        created_at: datetime.datetime | Unset
         if isinstance(_created_at, Unset):
             created_at = UNSET
         else:
             created_at = isoparse(_created_at)
 
-        data_sync_id = d.pop("dataSyncId", UNSET)
+        _data_sync_id = d.pop("dataSyncId", UNSET)
+        data_sync_id: UUID | Unset
+        if isinstance(_data_sync_id, Unset):
+            data_sync_id = UNSET
+        else:
+            data_sync_id = UUID(_data_sync_id)
 
         deleted = d.pop("deleted", UNSET)
 
-        direction = d.pop("direction", UNSET)
+        _direction = d.pop("direction", UNSET)
+        direction: DataSyncProgressDirection | Unset
+        if isinstance(_direction, Unset):
+            direction = UNSET
+        else:
+            direction = DataSyncProgressDirection(_direction)
+
+        errors = cast(list[str], d.pop("errors", UNSET))
 
         eta = d.pop("eta", UNSET)
 
         failed = d.pop("failed", UNSET)
 
-        id = d.pop("id", UNSET)
+        _id = d.pop("id", UNSET)
+        id: UUID | Unset
+        if isinstance(_id, Unset):
+            id = UNSET
+        else:
+            id = UUID(_id)
 
         info = d.pop("info", UNSET)
 
-        _job_volume = d.pop("jobVolume", UNSET)
-        job_volume: Union[Unset, Volume]
-        if isinstance(_job_volume, Unset):
-            job_volume = UNSET
-        else:
-            if _job_volume is not None:
-                job_volume = Volume.from_dict(_job_volume)
-            else:
-                job_volume = None
+        def _parse_job_volume(data: object) -> None | Unset | Volume:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                job_volume_type_1 = Volume.from_dict(data)
 
-        _notebook_volume = d.pop("notebookVolume", UNSET)
-        notebook_volume: Union[Unset, Volume]
-        if isinstance(_notebook_volume, Unset):
-            notebook_volume = UNSET
-        else:
-            if _notebook_volume is not None:
-                notebook_volume = Volume.from_dict(_notebook_volume)
-            else:
-                notebook_volume = None
+                return job_volume_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | Volume, data)
+
+        job_volume = _parse_job_volume(d.pop("jobVolume", UNSET))
+
+        def _parse_notebook_volume(data: object) -> None | Unset | Volume:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                notebook_volume_type_1 = Volume.from_dict(data)
+
+                return notebook_volume_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | Volume, data)
+
+        notebook_volume = _parse_notebook_volume(d.pop("notebookVolume", UNSET))
 
         processed = d.pop("processed", UNSET)
 
         _reason = d.pop("reason", UNSET)
-        reason: Union[Unset, Info]
+        reason: Info | Unset
         if isinstance(_reason, Unset):
             reason = UNSET
         else:
             reason = Info.from_dict(_reason)
 
-        def _parse_shutdown(data: object) -> Union[None, Unset, str]:
+        def _parse_shutdown(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         shutdown = _parse_shutdown(d.pop("shutdown", UNSET))
 
@@ -262,14 +334,14 @@ class DataSyncProgress:
         transferred_bytes = d.pop("transferredBytes", UNSET)
 
         _updated_at = d.pop("updatedAt", UNSET)
-        updated_at: Union[Unset, datetime.datetime]
+        updated_at: datetime.datetime | Unset
         if isinstance(_updated_at, Unset):
             updated_at = UNSET
         else:
             updated_at = isoparse(_updated_at)
 
         _volume_status = d.pop("volumeStatus", UNSET)
-        volume_status: Union[Unset, VolumeStatus]
+        volume_status: VolumeStatus | Unset
         if isinstance(_volume_status, Unset):
             volume_status = UNSET
         else:
@@ -282,6 +354,7 @@ class DataSyncProgress:
             data_sync_id=data_sync_id,
             deleted=deleted,
             direction=direction,
+            errors=errors,
             eta=eta,
             failed=failed,
             id=id,
@@ -303,7 +376,7 @@ class DataSyncProgress:
         return data_sync_progress
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

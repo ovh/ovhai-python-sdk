@@ -1,7 +1,12 @@
-from typing import Any, Dict, List, Type, TypeVar
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+
+from ..ovhai_types import UNSET, Unset
 
 T = TypeVar("T", bound="TermsOfServiceLocale")
 
@@ -10,29 +15,27 @@ T = TypeVar("T", bound="TermsOfServiceLocale")
 class TermsOfServiceLocale:
     """
     Attributes:
-        url (str):
+        url (str | Unset):
     """
 
-    url: str
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    url: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         url = self.url
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update(
-            {
-                "url": url,
-            }
-        )
+        field_dict.update({})
+        if url is not UNSET:
+            field_dict["url"] = url
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
-        url = d.pop("url")
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = {k: v for k, v in src_dict.items() if v is not None}
+        url = d.pop("url", UNSET)
 
         terms_of_service_locale = cls(
             url=url,
@@ -42,7 +45,7 @@ class TermsOfServiceLocale:
         return terms_of_service_locale
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

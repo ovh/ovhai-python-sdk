@@ -1,39 +1,57 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union, cast
+from typing import Any
 
 import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.error import Error
 from ...models.framework_list import FrameworkList
-from ...ovhai_types import Response
+from ...ovhai_types import UNSET, Response, Unset
 
 
-def _get_kwargs() -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+def _get_kwargs(
+    *,
+    type_: str | Unset = UNSET,
+) -> dict[str, Any]:
+    params: dict[str, Any] = {}
+
+    params["type"] = type_
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/v1/framework",
+        "params": params,
     }
 
     return _kwargs
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[Union[Any, FrameworkList]]:
-    if response.status_code == HTTPStatus.OK:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Error | FrameworkList | None:
+    if response.status_code == 200:
         response_200 = FrameworkList.from_dict(response.json())
 
         return response_200
-    if response.status_code == HTTPStatus.BAD_REQUEST:
-        response_400 = cast(Any, None)
+
+    if response.status_code == 400:
+        response_400 = Error.from_dict(response.json())
+
         return response_400
-    if response.status_code == HTTPStatus.UNAUTHORIZED:
-        response_401 = cast(Any, None)
+
+    if response.status_code == 401:
+        response_401 = Error.from_dict(response.json())
+
         return response_401
-    if response.status_code == HTTPStatus.FORBIDDEN:
-        response_403 = cast(Any, None)
+
+    if response.status_code == 403:
+        response_403 = Error.from_dict(response.json())
+
         return response_403
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -41,8 +59,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[Any, FrameworkList]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[Error | FrameworkList]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -53,19 +71,25 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[Union[Any, FrameworkList]]:
+    client: AuthenticatedClient | Client,
+    type_: str | Unset = UNSET,
+) -> Response[Error | FrameworkList]:
     """List frameworks
+
+    Args:
+        type_ (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, FrameworkList]]
+        Response[Error | FrameworkList]
     """
 
-    kwargs = _get_kwargs()
+    kwargs = _get_kwargs(
+        type_=type_,
+    )
 
     response = client.get_httpx_client().request(
         **kwargs,
@@ -76,38 +100,49 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[Union[Any, FrameworkList]]:
+    client: AuthenticatedClient | Client,
+    type_: str | Unset = UNSET,
+) -> Error | FrameworkList | None:
     """List frameworks
+
+    Args:
+        type_ (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, FrameworkList]
+        Error | FrameworkList
     """
 
     return sync_detailed(
         client=client,
+        type_=type_,
     ).parsed
 
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[Union[Any, FrameworkList]]:
+    client: AuthenticatedClient | Client,
+    type_: str | Unset = UNSET,
+) -> Response[Error | FrameworkList]:
     """List frameworks
+
+    Args:
+        type_ (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, FrameworkList]]
+        Response[Error | FrameworkList]
     """
 
-    kwargs = _get_kwargs()
+    kwargs = _get_kwargs(
+        type_=type_,
+    )
 
     response = await client.get_async_httpx_client().request(**kwargs)
 
@@ -116,20 +151,25 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[Union[Any, FrameworkList]]:
+    client: AuthenticatedClient | Client,
+    type_: str | Unset = UNSET,
+) -> Error | FrameworkList | None:
     """List frameworks
+
+    Args:
+        type_ (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, FrameworkList]
+        Error | FrameworkList
     """
 
     return (
         await asyncio_detailed(
             client=client,
+            type_=type_,
         )
     ).parsed

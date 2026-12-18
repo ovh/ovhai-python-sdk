@@ -1,9 +1,10 @@
-import datetime
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..ovhai_types import UNSET, Unset
 
@@ -18,44 +19,38 @@ T = TypeVar("T", bound="Contract")
 class Contract:
     """
     Attributes:
-        created_at (Union[Unset, datetime.datetime]):
-        id (Union[Unset, str]):
-        signed_at (Union[None, Unset, datetime.datetime]):
-        terms_of_service (Union[Unset, ContractTermsOfService]):
-        updated_at (Union[Unset, datetime.datetime]):
+        created_at (str | Unset):
+        id (str | Unset):
+        signed_at (None | str | Unset):
+        terms_of_service (ContractTermsOfService | Unset):
+        updated_at (str | Unset):
     """
 
-    created_at: Union[Unset, datetime.datetime] = UNSET
-    id: Union[Unset, str] = UNSET
-    signed_at: Union[None, Unset, datetime.datetime] = UNSET
-    terms_of_service: Union[Unset, "ContractTermsOfService"] = UNSET
-    updated_at: Union[Unset, datetime.datetime] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    created_at: str | Unset = UNSET
+    id: str | Unset = UNSET
+    signed_at: None | str | Unset = UNSET
+    terms_of_service: ContractTermsOfService | Unset = UNSET
+    updated_at: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        created_at: Union[Unset, str] = UNSET
-        if not isinstance(self.created_at, Unset):
-            created_at = self.created_at.isoformat()
+    def to_dict(self) -> dict[str, Any]:
+        created_at = self.created_at
 
         id = self.id
 
-        signed_at: Union[None, Unset, str]
+        signed_at: None | str | Unset
         if isinstance(self.signed_at, Unset):
             signed_at = UNSET
-        elif isinstance(self.signed_at, datetime.datetime):
-            signed_at = self.signed_at.isoformat()
         else:
             signed_at = self.signed_at
 
-        terms_of_service: Union[Unset, Dict[str, Any]] = UNSET
+        terms_of_service: dict[str, Any] | Unset = UNSET
         if not isinstance(self.terms_of_service, Unset):
             terms_of_service = self.terms_of_service.to_dict()
 
-        updated_at: Union[Unset, str] = UNSET
-        if not isinstance(self.updated_at, Unset):
-            updated_at = self.updated_at.isoformat()
+        updated_at = self.updated_at
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if created_at is not UNSET:
@@ -72,49 +67,31 @@ class Contract:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.contract_terms_of_service import ContractTermsOfService
 
-        d = src_dict.copy()
-        _created_at = d.pop("createdAt", UNSET)
-        created_at: Union[Unset, datetime.datetime]
-        if isinstance(_created_at, Unset):
-            created_at = UNSET
-        else:
-            created_at = isoparse(_created_at)
+        d = {k: v for k, v in src_dict.items() if v is not None}
+        created_at = d.pop("createdAt", UNSET)
 
         id = d.pop("id", UNSET)
 
-        def _parse_signed_at(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_signed_at(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                signed_at_type_0 = isoparse(data)
-
-                return signed_at_type_0
-            except:  # noqa: E722
-                pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(None | str | Unset, data)
 
         signed_at = _parse_signed_at(d.pop("signedAt", UNSET))
 
         _terms_of_service = d.pop("termsOfService", UNSET)
-        terms_of_service: Union[Unset, ContractTermsOfService]
+        terms_of_service: ContractTermsOfService | Unset
         if isinstance(_terms_of_service, Unset):
             terms_of_service = UNSET
         else:
             terms_of_service = ContractTermsOfService.from_dict(_terms_of_service)
 
-        _updated_at = d.pop("updatedAt", UNSET)
-        updated_at: Union[Unset, datetime.datetime]
-        if isinstance(_updated_at, Unset):
-            updated_at = UNSET
-        else:
-            updated_at = isoparse(_updated_at)
+        updated_at = d.pop("updatedAt", UNSET)
 
         contract = cls(
             created_at=created_at,
@@ -128,7 +105,7 @@ class Contract:
         return contract
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

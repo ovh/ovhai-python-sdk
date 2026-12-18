@@ -1,4 +1,7 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -12,17 +15,17 @@ T = TypeVar("T", bound="CLICommand")
 class CLICommand:
     """
     Attributes:
-        command (Union[Unset, str]): The ovhai CLI command to run a notebook, job, or app, based on its specifications
+        command (str | Unset): The ovhai CLI command to run a notebook, job, or app, based on its specifications
             Example: ovhai job run ubuntu -- sleep 1000.
     """
 
-    command: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    command: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         command = self.command
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if command is not UNSET:
@@ -31,8 +34,8 @@ class CLICommand:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = {k: v for k, v in src_dict.items() if v is not None}
         command = d.pop("command", UNSET)
 
         cli_command = cls(
@@ -43,7 +46,7 @@ class CLICommand:
         return cli_command
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

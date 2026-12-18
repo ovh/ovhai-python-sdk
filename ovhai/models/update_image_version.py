@@ -1,4 +1,7 @@
-from typing import Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -12,45 +15,45 @@ T = TypeVar("T", bound="UpdateImageVersion")
 class UpdateImageVersion:
     """
     Attributes:
-        default (Union[None, Unset, bool]): Set as true for marking the version as image default (notebook image
-            versions only)
-        editor_version (Union[None, Unset, str]): Editor version (notebook image versions only)
-        framework_version (Union[None, Unset, str]): Framework version (notebook image versions only)
-        published (Union[None, Unset, bool]): Version publishing
+        default (bool | None | Unset): Set as true for marking the version as image default (notebook image versions
+            only)
+        editor_version (None | str | Unset): Editor version (notebook image versions only)
+        framework_version (None | str | Unset): Framework version (notebook image versions only)
+        published (bool | None | Unset): Version publishing
     """
 
-    default: Union[None, Unset, bool] = UNSET
-    editor_version: Union[None, Unset, str] = UNSET
-    framework_version: Union[None, Unset, str] = UNSET
-    published: Union[None, Unset, bool] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    default: bool | None | Unset = UNSET
+    editor_version: None | str | Unset = UNSET
+    framework_version: None | str | Unset = UNSET
+    published: bool | None | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        default: Union[None, Unset, bool]
+    def to_dict(self) -> dict[str, Any]:
+        default: bool | None | Unset
         if isinstance(self.default, Unset):
             default = UNSET
         else:
             default = self.default
 
-        editor_version: Union[None, Unset, str]
+        editor_version: None | str | Unset
         if isinstance(self.editor_version, Unset):
             editor_version = UNSET
         else:
             editor_version = self.editor_version
 
-        framework_version: Union[None, Unset, str]
+        framework_version: None | str | Unset
         if isinstance(self.framework_version, Unset):
             framework_version = UNSET
         else:
             framework_version = self.framework_version
 
-        published: Union[None, Unset, bool]
+        published: bool | None | Unset
         if isinstance(self.published, Unset):
             published = UNSET
         else:
             published = self.published
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if default is not UNSET:
@@ -65,42 +68,42 @@ class UpdateImageVersion:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = {k: v for k, v in src_dict.items() if v is not None}
 
-        def _parse_default(data: object) -> Union[None, Unset, bool]:
+        def _parse_default(data: object) -> bool | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, bool], data)
+            return cast(bool | None | Unset, data)
 
         default = _parse_default(d.pop("default", UNSET))
 
-        def _parse_editor_version(data: object) -> Union[None, Unset, str]:
+        def _parse_editor_version(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         editor_version = _parse_editor_version(d.pop("editorVersion", UNSET))
 
-        def _parse_framework_version(data: object) -> Union[None, Unset, str]:
+        def _parse_framework_version(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         framework_version = _parse_framework_version(d.pop("frameworkVersion", UNSET))
 
-        def _parse_published(data: object) -> Union[None, Unset, bool]:
+        def _parse_published(data: object) -> bool | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, bool], data)
+            return cast(bool | None | Unset, data)
 
         published = _parse_published(d.pop("published", UNSET))
 
@@ -115,7 +118,7 @@ class UpdateImageVersion:
         return update_image_version
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

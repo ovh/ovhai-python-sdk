@@ -1,5 +1,8 @@
+from __future__ import annotations
+
 import datetime
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -22,41 +25,41 @@ T = TypeVar("T", bound="NotebookStatus")
 class NotebookStatus:
     """
     Attributes:
-        data_sync (Union[Unset, List['DataSync']]):
-        duration (Union[Unset, int]):
-        grpc_address (Union[Unset, str]):
-        info (Union[Unset, Info]):
-        info_url (Union[Unset, str]):
-        last_job_status (Union[Unset, JobStatus]):
-        last_started_at (Union[None, Unset, datetime.datetime]):
-        last_stopped_at (Union[None, Unset, datetime.datetime]):
-        monitoring_url (Union[None, Unset, str]):
-        ssh_url (Union[None, Unset, str]): Return ssh host and user to connect Example:
+        data_sync (list[DataSync] | Unset):
+        duration (int | Unset):
+        grpc_address (str | Unset):
+        info (Info | Unset):
+        info_url (str | Unset):
+        last_job_status (JobStatus | Unset):
+        last_started_at (datetime.datetime | None | Unset):
+        last_stopped_at (datetime.datetime | None | Unset):
+        monitoring_url (None | str | Unset):
+        ssh_url (None | str | Unset): Return ssh host and user to connect Example:
             ssh://00000000-0000-0000-0000-000000000000@gra.training.ai.cloud.ovh.net.
-        state (Union[Unset, str]):
-        url (Union[Unset, str]):
-        volumes (Union[Unset, List['VolumeStatus']]):
-        workspace (Union[Unset, NotebookWorkspace]):
+        state (str | Unset):
+        url (str | Unset):
+        volumes (list[VolumeStatus] | Unset):
+        workspace (NotebookWorkspace | Unset):
     """
 
-    data_sync: Union[Unset, List["DataSync"]] = UNSET
-    duration: Union[Unset, int] = UNSET
-    grpc_address: Union[Unset, str] = UNSET
-    info: Union[Unset, "Info"] = UNSET
-    info_url: Union[Unset, str] = UNSET
-    last_job_status: Union[Unset, "JobStatus"] = UNSET
-    last_started_at: Union[None, Unset, datetime.datetime] = UNSET
-    last_stopped_at: Union[None, Unset, datetime.datetime] = UNSET
-    monitoring_url: Union[None, Unset, str] = UNSET
-    ssh_url: Union[None, Unset, str] = UNSET
-    state: Union[Unset, str] = UNSET
-    url: Union[Unset, str] = UNSET
-    volumes: Union[Unset, List["VolumeStatus"]] = UNSET
-    workspace: Union[Unset, "NotebookWorkspace"] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    data_sync: list[DataSync] | Unset = UNSET
+    duration: int | Unset = UNSET
+    grpc_address: str | Unset = UNSET
+    info: Info | Unset = UNSET
+    info_url: str | Unset = UNSET
+    last_job_status: JobStatus | Unset = UNSET
+    last_started_at: datetime.datetime | None | Unset = UNSET
+    last_stopped_at: datetime.datetime | None | Unset = UNSET
+    monitoring_url: None | str | Unset = UNSET
+    ssh_url: None | str | Unset = UNSET
+    state: str | Unset = UNSET
+    url: str | Unset = UNSET
+    volumes: list[VolumeStatus] | Unset = UNSET
+    workspace: NotebookWorkspace | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        data_sync: Union[Unset, List[Dict[str, Any]]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        data_sync: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.data_sync, Unset):
             data_sync = []
             for data_sync_item_data in self.data_sync:
@@ -67,17 +70,17 @@ class NotebookStatus:
 
         grpc_address = self.grpc_address
 
-        info: Union[Unset, Dict[str, Any]] = UNSET
+        info: dict[str, Any] | Unset = UNSET
         if not isinstance(self.info, Unset):
             info = self.info.to_dict()
 
         info_url = self.info_url
 
-        last_job_status: Union[Unset, Dict[str, Any]] = UNSET
+        last_job_status: dict[str, Any] | Unset = UNSET
         if not isinstance(self.last_job_status, Unset):
             last_job_status = self.last_job_status.to_dict()
 
-        last_started_at: Union[None, Unset, str]
+        last_started_at: None | str | Unset
         if isinstance(self.last_started_at, Unset):
             last_started_at = UNSET
         elif isinstance(self.last_started_at, datetime.datetime):
@@ -85,7 +88,7 @@ class NotebookStatus:
         else:
             last_started_at = self.last_started_at
 
-        last_stopped_at: Union[None, Unset, str]
+        last_stopped_at: None | str | Unset
         if isinstance(self.last_stopped_at, Unset):
             last_stopped_at = UNSET
         elif isinstance(self.last_stopped_at, datetime.datetime):
@@ -93,13 +96,13 @@ class NotebookStatus:
         else:
             last_stopped_at = self.last_stopped_at
 
-        monitoring_url: Union[None, Unset, str]
+        monitoring_url: None | str | Unset
         if isinstance(self.monitoring_url, Unset):
             monitoring_url = UNSET
         else:
             monitoring_url = self.monitoring_url
 
-        ssh_url: Union[None, Unset, str]
+        ssh_url: None | str | Unset
         if isinstance(self.ssh_url, Unset):
             ssh_url = UNSET
         else:
@@ -109,18 +112,18 @@ class NotebookStatus:
 
         url = self.url
 
-        volumes: Union[Unset, List[Dict[str, Any]]] = UNSET
+        volumes: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.volumes, Unset):
             volumes = []
             for volumes_item_data in self.volumes:
                 volumes_item = volumes_item_data.to_dict()
                 volumes.append(volumes_item)
 
-        workspace: Union[Unset, Dict[str, Any]] = UNSET
+        workspace: dict[str, Any] | Unset = UNSET
         if not isinstance(self.workspace, Unset):
             workspace = self.workspace.to_dict()
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if data_sync is not UNSET:
@@ -155,27 +158,29 @@ class NotebookStatus:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.data_sync import DataSync
         from ..models.info import Info
         from ..models.job_status import JobStatus
         from ..models.notebook_workspace import NotebookWorkspace
         from ..models.volume_status import VolumeStatus
 
-        d = src_dict.copy()
-        data_sync = []
+        d = {k: v for k, v in src_dict.items() if v is not None}
         _data_sync = d.pop("dataSync", UNSET)
-        for data_sync_item_data in _data_sync or []:
-            data_sync_item = DataSync.from_dict(data_sync_item_data)
+        data_sync: list[DataSync] | Unset = UNSET
+        if _data_sync is not UNSET:
+            data_sync = []
+            for data_sync_item_data in _data_sync:
+                data_sync_item = DataSync.from_dict(data_sync_item_data)
 
-            data_sync.append(data_sync_item)
+                data_sync.append(data_sync_item)
 
         duration = d.pop("duration", UNSET)
 
         grpc_address = d.pop("grpcAddress", UNSET)
 
         _info = d.pop("info", UNSET)
-        info: Union[Unset, Info]
+        info: Info | Unset
         if isinstance(_info, Unset):
             info = UNSET
         else:
@@ -184,13 +189,13 @@ class NotebookStatus:
         info_url = d.pop("infoUrl", UNSET)
 
         _last_job_status = d.pop("lastJobStatus", UNSET)
-        last_job_status: Union[Unset, JobStatus]
+        last_job_status: JobStatus | Unset
         if isinstance(_last_job_status, Unset):
             last_job_status = UNSET
         else:
             last_job_status = JobStatus.from_dict(_last_job_status)
 
-        def _parse_last_started_at(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_last_started_at(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -201,13 +206,13 @@ class NotebookStatus:
                 last_started_at_type_0 = isoparse(data)
 
                 return last_started_at_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
         last_started_at = _parse_last_started_at(d.pop("lastStartedAt", UNSET))
 
-        def _parse_last_stopped_at(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_last_stopped_at(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -218,27 +223,27 @@ class NotebookStatus:
                 last_stopped_at_type_0 = isoparse(data)
 
                 return last_stopped_at_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
         last_stopped_at = _parse_last_stopped_at(d.pop("lastStoppedAt", UNSET))
 
-        def _parse_monitoring_url(data: object) -> Union[None, Unset, str]:
+        def _parse_monitoring_url(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         monitoring_url = _parse_monitoring_url(d.pop("monitoringUrl", UNSET))
 
-        def _parse_ssh_url(data: object) -> Union[None, Unset, str]:
+        def _parse_ssh_url(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         ssh_url = _parse_ssh_url(d.pop("sshUrl", UNSET))
 
@@ -246,15 +251,17 @@ class NotebookStatus:
 
         url = d.pop("url", UNSET)
 
-        volumes = []
         _volumes = d.pop("volumes", UNSET)
-        for volumes_item_data in _volumes or []:
-            volumes_item = VolumeStatus.from_dict(volumes_item_data)
+        volumes: list[VolumeStatus] | Unset = UNSET
+        if _volumes is not UNSET:
+            volumes = []
+            for volumes_item_data in _volumes:
+                volumes_item = VolumeStatus.from_dict(volumes_item_data)
 
-            volumes.append(volumes_item)
+                volumes.append(volumes_item)
 
         _workspace = d.pop("workspace", UNSET)
-        workspace: Union[Unset, NotebookWorkspace]
+        workspace: NotebookWorkspace | Unset
         if isinstance(_workspace, Unset):
             workspace = UNSET
         else:
@@ -281,7 +288,7 @@ class NotebookStatus:
         return notebook_status
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

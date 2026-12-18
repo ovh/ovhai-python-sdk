@@ -1,12 +1,11 @@
-import datetime
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
-from ..models.licensing_type import LicensingType
-from ..models.product_type import ProductType
 from ..ovhai_types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -21,70 +20,64 @@ T = TypeVar("T", bound="Image")
 class Image:
     """
     Attributes:
-        created_at (Union[Unset, datetime.datetime]):
-        description (Union[None, Unset, str]):
-        doc_url (Union[None, Unset, str]):
-        editor_id (Union[None, Unset, str]):
-        framework (Union[Unset, Framework]):
-        framework_id (Union[None, Unset, str]):
-        id (Union[Unset, str]):
-        licensing (Union[Unset, LicensingType]):
-        logo_url (Union[None, Unset, str]):
-        name (Union[Unset, str]):
-        partner (Union[Unset, Partner]):
-        partner_id (Union[None, Unset, str]):
-        product (Union[Unset, ProductType]):
-        source (Union[Unset, str]):
-        updated_at (Union[Unset, datetime.datetime]):
-        uuid (Union[Unset, str]):
+        created_at (str | Unset):
+        description (None | str | Unset):
+        doc_url (None | str | Unset):
+        editor_id (None | str | Unset):
+        framework (Framework | Unset):
+        framework_id (None | str | Unset):
+        id (str | Unset):
+        licensing (str | Unset):
+        logo_url (None | str | Unset):
+        name (str | Unset):
+        partner (Partner | Unset):
+        partner_id (None | str | Unset):
+        product (str | Unset):
+        source (str | Unset):
     """
 
-    created_at: Union[Unset, datetime.datetime] = UNSET
-    description: Union[None, Unset, str] = UNSET
-    doc_url: Union[None, Unset, str] = UNSET
-    editor_id: Union[None, Unset, str] = UNSET
-    framework: Union[Unset, "Framework"] = UNSET
-    framework_id: Union[None, Unset, str] = UNSET
-    id: Union[Unset, str] = UNSET
-    licensing: Union[Unset, LicensingType] = UNSET
-    logo_url: Union[None, Unset, str] = UNSET
-    name: Union[Unset, str] = UNSET
-    partner: Union[Unset, "Partner"] = UNSET
-    partner_id: Union[None, Unset, str] = UNSET
-    product: Union[Unset, ProductType] = UNSET
-    source: Union[Unset, str] = UNSET
-    updated_at: Union[Unset, datetime.datetime] = UNSET
-    uuid: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    created_at: str | Unset = UNSET
+    description: None | str | Unset = UNSET
+    doc_url: None | str | Unset = UNSET
+    editor_id: None | str | Unset = UNSET
+    framework: Framework | Unset = UNSET
+    framework_id: None | str | Unset = UNSET
+    id: str | Unset = UNSET
+    licensing: str | Unset = UNSET
+    logo_url: None | str | Unset = UNSET
+    name: str | Unset = UNSET
+    partner: Partner | Unset = UNSET
+    partner_id: None | str | Unset = UNSET
+    product: str | Unset = UNSET
+    source: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        created_at: Union[Unset, str] = UNSET
-        if not isinstance(self.created_at, Unset):
-            created_at = self.created_at.isoformat()
+    def to_dict(self) -> dict[str, Any]:
+        created_at = self.created_at
 
-        description: Union[None, Unset, str]
+        description: None | str | Unset
         if isinstance(self.description, Unset):
             description = UNSET
         else:
             description = self.description
 
-        doc_url: Union[None, Unset, str]
+        doc_url: None | str | Unset
         if isinstance(self.doc_url, Unset):
             doc_url = UNSET
         else:
             doc_url = self.doc_url
 
-        editor_id: Union[None, Unset, str]
+        editor_id: None | str | Unset
         if isinstance(self.editor_id, Unset):
             editor_id = UNSET
         else:
             editor_id = self.editor_id
 
-        framework: Union[Unset, Dict[str, Any]] = UNSET
+        framework: dict[str, Any] | Unset = UNSET
         if not isinstance(self.framework, Unset):
             framework = self.framework.to_dict()
 
-        framework_id: Union[None, Unset, str]
+        framework_id: None | str | Unset
         if isinstance(self.framework_id, Unset):
             framework_id = UNSET
         else:
@@ -92,11 +85,9 @@ class Image:
 
         id = self.id
 
-        licensing: Union[Unset, str] = UNSET
-        if not isinstance(self.licensing, Unset):
-            licensing = self.licensing.value
+        licensing = self.licensing
 
-        logo_url: Union[None, Unset, str]
+        logo_url: None | str | Unset
         if isinstance(self.logo_url, Unset):
             logo_url = UNSET
         else:
@@ -104,29 +95,21 @@ class Image:
 
         name = self.name
 
-        partner: Union[Unset, Dict[str, Any]] = UNSET
+        partner: dict[str, Any] | Unset = UNSET
         if not isinstance(self.partner, Unset):
             partner = self.partner.to_dict()
 
-        partner_id: Union[None, Unset, str]
+        partner_id: None | str | Unset
         if isinstance(self.partner_id, Unset):
             partner_id = UNSET
         else:
             partner_id = self.partner_id
 
-        product: Union[Unset, str] = UNSET
-        if not isinstance(self.product, Unset):
-            product = self.product.value
+        product = self.product
 
         source = self.source
 
-        updated_at: Union[Unset, str] = UNSET
-        if not isinstance(self.updated_at, Unset):
-            updated_at = self.updated_at.isoformat()
-
-        uuid = self.uuid
-
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if created_at is not UNSET:
@@ -157,122 +140,94 @@ class Image:
             field_dict["product"] = product
         if source is not UNSET:
             field_dict["source"] = source
-        if updated_at is not UNSET:
-            field_dict["updatedAt"] = updated_at
-        if uuid is not UNSET:
-            field_dict["uuid"] = uuid
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.framework import Framework
         from ..models.partner import Partner
 
-        d = src_dict.copy()
-        _created_at = d.pop("createdAt", UNSET)
-        created_at: Union[Unset, datetime.datetime]
-        if isinstance(_created_at, Unset):
-            created_at = UNSET
-        else:
-            created_at = isoparse(_created_at)
+        d = {k: v for k, v in src_dict.items() if v is not None}
+        created_at = d.pop("createdAt", UNSET)
 
-        def _parse_description(data: object) -> Union[None, Unset, str]:
+        def _parse_description(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         description = _parse_description(d.pop("description", UNSET))
 
-        def _parse_doc_url(data: object) -> Union[None, Unset, str]:
+        def _parse_doc_url(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         doc_url = _parse_doc_url(d.pop("docUrl", UNSET))
 
-        def _parse_editor_id(data: object) -> Union[None, Unset, str]:
+        def _parse_editor_id(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         editor_id = _parse_editor_id(d.pop("editorId", UNSET))
 
         _framework = d.pop("framework", UNSET)
-        framework: Union[Unset, Framework]
+        framework: Framework | Unset
         if isinstance(_framework, Unset):
             framework = UNSET
         else:
             framework = Framework.from_dict(_framework)
 
-        def _parse_framework_id(data: object) -> Union[None, Unset, str]:
+        def _parse_framework_id(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         framework_id = _parse_framework_id(d.pop("frameworkId", UNSET))
 
         id = d.pop("id", UNSET)
 
-        _licensing = d.pop("licensing", UNSET)
-        licensing: Union[Unset, LicensingType]
-        if isinstance(_licensing, Unset):
-            licensing = UNSET
-        else:
-            licensing = LicensingType(_licensing)
+        licensing = d.pop("licensing", UNSET)
 
-        def _parse_logo_url(data: object) -> Union[None, Unset, str]:
+        def _parse_logo_url(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         logo_url = _parse_logo_url(d.pop("logoUrl", UNSET))
 
         name = d.pop("name", UNSET)
 
         _partner = d.pop("partner", UNSET)
-        partner: Union[Unset, Partner]
+        partner: Partner | Unset
         if isinstance(_partner, Unset):
             partner = UNSET
         else:
             partner = Partner.from_dict(_partner)
 
-        def _parse_partner_id(data: object) -> Union[None, Unset, str]:
+        def _parse_partner_id(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         partner_id = _parse_partner_id(d.pop("partnerId", UNSET))
 
-        _product = d.pop("product", UNSET)
-        product: Union[Unset, ProductType]
-        if isinstance(_product, Unset):
-            product = UNSET
-        else:
-            product = ProductType(_product)
+        product = d.pop("product", UNSET)
 
         source = d.pop("source", UNSET)
-
-        _updated_at = d.pop("updatedAt", UNSET)
-        updated_at: Union[Unset, datetime.datetime]
-        if isinstance(_updated_at, Unset):
-            updated_at = UNSET
-        else:
-            updated_at = isoparse(_updated_at)
-
-        uuid = d.pop("uuid", UNSET)
 
         image = cls(
             created_at=created_at,
@@ -289,15 +244,13 @@ class Image:
             partner_id=partner_id,
             product=product,
             source=source,
-            updated_at=updated_at,
-            uuid=uuid,
         )
 
         image.additional_properties = d
         return image
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

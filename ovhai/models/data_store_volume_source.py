@@ -1,4 +1,7 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -12,56 +15,53 @@ T = TypeVar("T", bound="DataStoreVolumeSource")
 class DataStoreVolumeSource:
     """
     Attributes:
-        alias (str): Data store alias Example: GRA.
-        container (str):  Example: container.
-        archive (Union[Unset, str]): name of the archive that needs to be save Example: archive.tar.
-        internal (Union[Unset, bool]): True if data is stored on OVHcloud AI's internal storage
-        prefix (Union[Unset, str]): Only objects matching the prefix are uploaded to the file system
+        alias (str | Unset): Data store alias Example: GRA.
+        archive (str | Unset): name of the archive that needs to be save Example: archive.tar.
+        container (str | Unset):  Example: container.
+        internal (bool | Unset): True if data is stored on OVHcloud AI's internal storage
+        prefix (str | Unset): Only objects matching the prefix are uploaded to the file system
     """
 
-    alias: str
-    container: str
-    archive: Union[Unset, str] = UNSET
-    internal: Union[Unset, bool] = UNSET
-    prefix: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    alias: str | Unset = UNSET
+    archive: str | Unset = UNSET
+    container: str | Unset = UNSET
+    internal: bool | Unset = UNSET
+    prefix: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         alias = self.alias
 
-        container = self.container
-
         archive = self.archive
+
+        container = self.container
 
         internal = self.internal
 
         prefix = self.prefix
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update(
-            {
-                "alias": alias,
-                "container": container,
-            }
-        )
+        field_dict.update({})
+        if alias is not UNSET:
+            field_dict["alias"] = alias
         if archive is not UNSET:
             field_dict["archive"] = archive
-        if internal is not UNSET:
-            field_dict["internal"] = internal
+        if container is not UNSET:
+            field_dict["container"] = container
         if prefix is not UNSET:
             field_dict["prefix"] = prefix
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
-        alias = d.pop("alias")
-
-        container = d.pop("container")
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = {k: v for k, v in src_dict.items() if v is not None}
+        alias = d.pop("alias", UNSET)
 
         archive = d.pop("archive", UNSET)
+
+        container = d.pop("container", UNSET)
 
         internal = d.pop("internal", UNSET)
 
@@ -69,8 +69,8 @@ class DataStoreVolumeSource:
 
         data_store_volume_source = cls(
             alias=alias,
-            container=container,
             archive=archive,
+            container=container,
             internal=internal,
             prefix=prefix,
         )
@@ -79,7 +79,7 @@ class DataStoreVolumeSource:
         return data_store_volume_source
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

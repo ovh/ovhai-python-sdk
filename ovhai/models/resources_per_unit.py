@@ -1,4 +1,7 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -12,24 +15,28 @@ T = TypeVar("T", bound="ResourcesPerUnit")
 class ResourcesPerUnit:
     """
     Attributes:
-        cpu (Union[Unset, int]): Amount of CPU per flavor Example: 13.
-        ephemeral_storage (Union[Unset, int]): Ephemeral Storage available in the job in bytes Example: 42949672960.
-        memory (Union[Unset, int]): Memory in bytes Example: 42949672960.
-        private_network (Union[Unset, int]): private network bandwidth in bytes/per sec Example: 1500000000.
-        public_network (Union[Unset, int]): public network bandwidth in bytes/per sec Example: 1500000000.
+        cpu (int | Unset): Amount of CPU per flavor Example: 13.
+        ephemeral_storage (int | Unset): Ephemeral Storage available in the job in bytes Example: 42949672960.
+        gpu (int | Unset): Amount of GPU per flavor Example: 13.
+        memory (int | Unset): Memory in bytes Example: 42949672960.
+        private_network (int | Unset): private network bandwidth in bytes/per sec Example: 1500000000.
+        public_network (int | Unset): public network bandwidth in bytes/per sec Example: 1500000000.
     """
 
-    cpu: Union[Unset, int] = UNSET
-    ephemeral_storage: Union[Unset, int] = UNSET
-    memory: Union[Unset, int] = UNSET
-    private_network: Union[Unset, int] = UNSET
-    public_network: Union[Unset, int] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    cpu: int | Unset = UNSET
+    ephemeral_storage: int | Unset = UNSET
+    gpu: int | Unset = UNSET
+    memory: int | Unset = UNSET
+    private_network: int | Unset = UNSET
+    public_network: int | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         cpu = self.cpu
 
         ephemeral_storage = self.ephemeral_storage
+
+        gpu = self.gpu
 
         memory = self.memory
 
@@ -37,13 +44,15 @@ class ResourcesPerUnit:
 
         public_network = self.public_network
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if cpu is not UNSET:
             field_dict["cpu"] = cpu
         if ephemeral_storage is not UNSET:
             field_dict["ephemeralStorage"] = ephemeral_storage
+        if gpu is not UNSET:
+            field_dict["gpu"] = gpu
         if memory is not UNSET:
             field_dict["memory"] = memory
         if private_network is not UNSET:
@@ -54,11 +63,13 @@ class ResourcesPerUnit:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = {k: v for k, v in src_dict.items() if v is not None}
         cpu = d.pop("cpu", UNSET)
 
         ephemeral_storage = d.pop("ephemeralStorage", UNSET)
+
+        gpu = d.pop("gpu", UNSET)
 
         memory = d.pop("memory", UNSET)
 
@@ -69,6 +80,7 @@ class ResourcesPerUnit:
         resources_per_unit = cls(
             cpu=cpu,
             ephemeral_storage=ephemeral_storage,
+            gpu=gpu,
             memory=memory,
             private_network=private_network,
             public_network=public_network,
@@ -78,7 +90,7 @@ class ResourcesPerUnit:
         return resources_per_unit
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

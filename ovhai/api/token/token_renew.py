@@ -1,5 +1,7 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union
+from typing import Any
+from urllib.parse import quote
+from uuid import UUID
 
 import httpx
 
@@ -10,28 +12,35 @@ from ...ovhai_types import Response
 
 
 def _get_kwargs(
-    id: str,
-) -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+    id: UUID,
+) -> dict[str, Any]:
+    _kwargs: dict[str, Any] = {
         "method": "post",
-        "url": f"/v1/token/{id}/renew",
+        "url": "/v1/token/{id}/renew".format(
+            id=quote(str(id), safe=""),
+        ),
     }
 
     return _kwargs
 
 
-def _parse_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> Optional[Token]:
-    if response.status_code == HTTPStatus.OK:
+def _parse_response(
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Token | None:
+    if response.status_code == 200:
         response_200 = Token.from_dict(response.json())
 
         return response_200
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
         return None
 
 
-def _build_response(*, client: Union[AuthenticatedClient, Client], response: httpx.Response) -> Response[Token]:
+def _build_response(
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[Token]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -41,14 +50,14 @@ def _build_response(*, client: Union[AuthenticatedClient, Client], response: htt
 
 
 def sync_detailed(
-    id: str,
+    id: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
 ) -> Response[Token]:
     """Renew AI access token value
 
     Args:
-        id (str):
+        id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -70,14 +79,14 @@ def sync_detailed(
 
 
 def sync(
-    id: str,
+    id: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[Token]:
+    client: AuthenticatedClient | Client,
+) -> Token | None:
     """Renew AI access token value
 
     Args:
-        id (str):
+        id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -94,14 +103,14 @@ def sync(
 
 
 async def asyncio_detailed(
-    id: str,
+    id: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
+    client: AuthenticatedClient | Client,
 ) -> Response[Token]:
     """Renew AI access token value
 
     Args:
-        id (str):
+        id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -121,14 +130,14 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    id: str,
+    id: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[Token]:
+    client: AuthenticatedClient | Client,
+) -> Token | None:
     """Renew AI access token value
 
     Args:
-        id (str):
+        id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

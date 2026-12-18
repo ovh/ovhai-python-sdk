@@ -1,4 +1,7 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -13,30 +16,30 @@ T = TypeVar("T", bound="PresetPartner")
 class PresetPartner:
     """
     Attributes:
-        flavor (Union[Unset, str]):
-        id (Union[Unset, str]):
-        licensing (Union[Unset, LicensingType]):
-        name (Union[Unset, str]):
+        flavor (str | Unset):
+        id (str | Unset):
+        licensing (LicensingType | Unset):
+        name (str | Unset):
     """
 
-    flavor: Union[Unset, str] = UNSET
-    id: Union[Unset, str] = UNSET
-    licensing: Union[Unset, LicensingType] = UNSET
-    name: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    flavor: str | Unset = UNSET
+    id: str | Unset = UNSET
+    licensing: LicensingType | Unset = UNSET
+    name: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         flavor = self.flavor
 
         id = self.id
 
-        licensing: Union[Unset, str] = UNSET
+        licensing: str | Unset = UNSET
         if not isinstance(self.licensing, Unset):
             licensing = self.licensing.value
 
         name = self.name
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if flavor is not UNSET:
@@ -51,14 +54,14 @@ class PresetPartner:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = {k: v for k, v in src_dict.items() if v is not None}
         flavor = d.pop("flavor", UNSET)
 
         id = d.pop("id", UNSET)
 
         _licensing = d.pop("licensing", UNSET)
-        licensing: Union[Unset, LicensingType]
+        licensing: LicensingType | Unset
         if isinstance(_licensing, Unset):
             licensing = UNSET
         else:
@@ -77,7 +80,7 @@ class PresetPartner:
         return preset_partner
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

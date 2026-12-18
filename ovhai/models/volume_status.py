@@ -1,5 +1,9 @@
+from __future__ import annotations
+
 import datetime
-from typing import Any, Dict, List, Type, TypeVar, Union, cast
+from collections.abc import Mapping
+from typing import Any, TypeVar, cast
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,24 +18,26 @@ T = TypeVar("T", bound="VolumeStatus")
 class VolumeStatus:
     """
     Attributes:
-        id (Union[Unset, str]):
-        last_pulled_created_at (Union[None, Unset, datetime.datetime]):
-        last_pushed_created_at (Union[None, Unset, datetime.datetime]):
-        mount_path (Union[Unset, str]):
-        user_volume_id (Union[Unset, str]):
+        id (UUID | Unset):
+        last_pulled_created_at (datetime.datetime | None | Unset):
+        last_pushed_created_at (datetime.datetime | None | Unset):
+        mount_path (str | Unset): path to mount the data, need to start with a / Example: /workspace/test.
+        user_volume_id (UUID | Unset):
     """
 
-    id: Union[Unset, str] = UNSET
-    last_pulled_created_at: Union[None, Unset, datetime.datetime] = UNSET
-    last_pushed_created_at: Union[None, Unset, datetime.datetime] = UNSET
-    mount_path: Union[Unset, str] = UNSET
-    user_volume_id: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    id: UUID | Unset = UNSET
+    last_pulled_created_at: datetime.datetime | None | Unset = UNSET
+    last_pushed_created_at: datetime.datetime | None | Unset = UNSET
+    mount_path: str | Unset = UNSET
+    user_volume_id: UUID | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        id = self.id
+    def to_dict(self) -> dict[str, Any]:
+        id: str | Unset = UNSET
+        if not isinstance(self.id, Unset):
+            id = str(self.id)
 
-        last_pulled_created_at: Union[None, Unset, str]
+        last_pulled_created_at: None | str | Unset
         if isinstance(self.last_pulled_created_at, Unset):
             last_pulled_created_at = UNSET
         elif isinstance(self.last_pulled_created_at, datetime.datetime):
@@ -39,7 +45,7 @@ class VolumeStatus:
         else:
             last_pulled_created_at = self.last_pulled_created_at
 
-        last_pushed_created_at: Union[None, Unset, str]
+        last_pushed_created_at: None | str | Unset
         if isinstance(self.last_pushed_created_at, Unset):
             last_pushed_created_at = UNSET
         elif isinstance(self.last_pushed_created_at, datetime.datetime):
@@ -49,9 +55,11 @@ class VolumeStatus:
 
         mount_path = self.mount_path
 
-        user_volume_id = self.user_volume_id
+        user_volume_id: str | Unset = UNSET
+        if not isinstance(self.user_volume_id, Unset):
+            user_volume_id = str(self.user_volume_id)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if id is not UNSET:
@@ -68,11 +76,18 @@ class VolumeStatus:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
-        id = d.pop("id", UNSET)
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = {k: v for k, v in src_dict.items() if v is not None}
+        _id = d.pop("id", UNSET)
+        id: UUID | Unset
+        if isinstance(_id, Unset):
+            id = UNSET
+        else:
+            id = UUID(_id)
 
-        def _parse_last_pulled_created_at(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_last_pulled_created_at(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -83,13 +98,17 @@ class VolumeStatus:
                 last_pulled_created_at_type_0 = isoparse(data)
 
                 return last_pulled_created_at_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
-        last_pulled_created_at = _parse_last_pulled_created_at(d.pop("lastPulledCreatedAt", UNSET))
+        last_pulled_created_at = _parse_last_pulled_created_at(
+            d.pop("lastPulledCreatedAt", UNSET)
+        )
 
-        def _parse_last_pushed_created_at(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_last_pushed_created_at(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -100,15 +119,22 @@ class VolumeStatus:
                 last_pushed_created_at_type_0 = isoparse(data)
 
                 return last_pushed_created_at_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
-        last_pushed_created_at = _parse_last_pushed_created_at(d.pop("lastPushedCreatedAt", UNSET))
+        last_pushed_created_at = _parse_last_pushed_created_at(
+            d.pop("lastPushedCreatedAt", UNSET)
+        )
 
         mount_path = d.pop("mountPath", UNSET)
 
-        user_volume_id = d.pop("userVolumeId", UNSET)
+        _user_volume_id = d.pop("userVolumeId", UNSET)
+        user_volume_id: UUID | Unset
+        if isinstance(_user_volume_id, Unset):
+            user_volume_id = UNSET
+        else:
+            user_volume_id = UUID(_user_volume_id)
 
         volume_status = cls(
             id=id,
@@ -122,7 +148,7 @@ class VolumeStatus:
         return volume_status
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

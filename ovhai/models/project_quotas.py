@@ -1,4 +1,7 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,26 +17,25 @@ T = TypeVar("T", bound="ProjectQuotas")
 
 @_attrs_define
 class ProjectQuotas:
-    """Gives quotas related to a project in terms of storage and CPU/GPU resources
-
+    """
     Attributes:
-        resources (Union[Unset, ProjectQuotasResources]): Project's number of allowed GPU/CPU resources quotas Example:
+        resources (ProjectQuotasResources | Unset): Project's number of allowed GPU/CPU resources quotas Example:
             {'CPU': 1, 'GPU': 1}.
-        storage (Union[Unset, int]): Project's storage quotas (expressed in bits) Example: 10000000000.
+        storage (str | Unset): Project's storage quotas (expressed in bits) Example: 10000000000.
     """
 
-    resources: Union[Unset, "ProjectQuotasResources"] = UNSET
-    storage: Union[Unset, int] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    resources: ProjectQuotasResources | Unset = UNSET
+    storage: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        resources: Union[Unset, Dict[str, Any]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        resources: dict[str, Any] | Unset = UNSET
         if not isinstance(self.resources, Unset):
             resources = self.resources.to_dict()
 
         storage = self.storage
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if resources is not UNSET:
@@ -44,12 +46,12 @@ class ProjectQuotas:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.project_quotas_resources import ProjectQuotasResources
 
-        d = src_dict.copy()
+        d = {k: v for k, v in src_dict.items() if v is not None}
         _resources = d.pop("resources", UNSET)
-        resources: Union[Unset, ProjectQuotasResources]
+        resources: ProjectQuotasResources | Unset
         if isinstance(_resources, Unset):
             resources = UNSET
         else:
@@ -66,7 +68,7 @@ class ProjectQuotas:
         return project_quotas
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

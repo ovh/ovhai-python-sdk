@@ -1,5 +1,8 @@
+from __future__ import annotations
+
 import datetime
-from typing import Any, Dict, List, Type, TypeVar, Union
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -14,22 +17,22 @@ T = TypeVar("T", bound="JobStateHistory")
 class JobStateHistory:
     """
     Attributes:
-        date (Union[Unset, datetime.datetime]):
-        state (Union[Unset, str]):
+        date (datetime.datetime | Unset):
+        state (str | Unset):
     """
 
-    date: Union[Unset, datetime.datetime] = UNSET
-    state: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    date: datetime.datetime | Unset = UNSET
+    state: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        date: Union[Unset, str] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        date: str | Unset = UNSET
         if not isinstance(self.date, Unset):
             date = self.date.isoformat()
 
         state = self.state
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if date is not UNSET:
@@ -40,10 +43,10 @@ class JobStateHistory:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = {k: v for k, v in src_dict.items() if v is not None}
         _date = d.pop("date", UNSET)
-        date: Union[Unset, datetime.datetime]
+        date: datetime.datetime | Unset
         if isinstance(_date, Unset):
             date = UNSET
         else:
@@ -60,7 +63,7 @@ class JobStateHistory:
         return job_state_history
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,4 +1,7 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,38 +22,38 @@ T = TypeVar("T", bound="Preset")
 class Preset:
     """
     Attributes:
-        capabilities (Union[Unset, PresetCapabilities]):
-        descriptions (Union[Unset, List[str]]):
-        doc_url (Union[Unset, List['DocURL']]):
-        id (Union[Unset, str]):
-        logo_url (Union[Unset, str]):
-        name (Union[Unset, str]):
-        partner (Union[Unset, PresetPartner]):
-        snippet (Union[Unset, str]):
-        type (Union[Unset, PresetType]):
+        capabilities (PresetCapabilities | Unset):
+        descriptions (list[str] | Unset):
+        doc_url (list[DocURL] | Unset):
+        id (str | Unset):
+        logo_url (str | Unset):
+        name (str | Unset):
+        partner (PresetPartner | Unset):
+        snippet (str | Unset):
+        type_ (PresetType | Unset):
     """
 
-    capabilities: Union[Unset, "PresetCapabilities"] = UNSET
-    descriptions: Union[Unset, List[str]] = UNSET
-    doc_url: Union[Unset, List["DocURL"]] = UNSET
-    id: Union[Unset, str] = UNSET
-    logo_url: Union[Unset, str] = UNSET
-    name: Union[Unset, str] = UNSET
-    partner: Union[Unset, "PresetPartner"] = UNSET
-    snippet: Union[Unset, str] = UNSET
-    type: Union[Unset, PresetType] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    capabilities: PresetCapabilities | Unset = UNSET
+    descriptions: list[str] | Unset = UNSET
+    doc_url: list[DocURL] | Unset = UNSET
+    id: str | Unset = UNSET
+    logo_url: str | Unset = UNSET
+    name: str | Unset = UNSET
+    partner: PresetPartner | Unset = UNSET
+    snippet: str | Unset = UNSET
+    type_: PresetType | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        capabilities: Union[Unset, Dict[str, Any]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        capabilities: dict[str, Any] | Unset = UNSET
         if not isinstance(self.capabilities, Unset):
             capabilities = self.capabilities.to_dict()
 
-        descriptions: Union[Unset, List[str]] = UNSET
+        descriptions: list[str] | Unset = UNSET
         if not isinstance(self.descriptions, Unset):
             descriptions = self.descriptions
 
-        doc_url: Union[Unset, List[Dict[str, Any]]] = UNSET
+        doc_url: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.doc_url, Unset):
             doc_url = []
             for doc_url_item_data in self.doc_url:
@@ -63,17 +66,17 @@ class Preset:
 
         name = self.name
 
-        partner: Union[Unset, Dict[str, Any]] = UNSET
+        partner: dict[str, Any] | Unset = UNSET
         if not isinstance(self.partner, Unset):
             partner = self.partner.to_dict()
 
         snippet = self.snippet
 
-        type: Union[Unset, str] = UNSET
-        if not isinstance(self.type, Unset):
-            type = self.type.value
+        type_: str | Unset = UNSET
+        if not isinstance(self.type_, Unset):
+            type_ = self.type_.value
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if capabilities is not UNSET:
@@ -92,33 +95,35 @@ class Preset:
             field_dict["partner"] = partner
         if snippet is not UNSET:
             field_dict["snippet"] = snippet
-        if type is not UNSET:
-            field_dict["type"] = type
+        if type_ is not UNSET:
+            field_dict["type"] = type_
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.doc_url import DocURL
         from ..models.preset_capabilities import PresetCapabilities
         from ..models.preset_partner import PresetPartner
 
-        d = src_dict.copy()
+        d = {k: v for k, v in src_dict.items() if v is not None}
         _capabilities = d.pop("capabilities", UNSET)
-        capabilities: Union[Unset, PresetCapabilities]
+        capabilities: PresetCapabilities | Unset
         if isinstance(_capabilities, Unset):
             capabilities = UNSET
         else:
             capabilities = PresetCapabilities.from_dict(_capabilities)
 
-        descriptions = cast(List[str], d.pop("descriptions", UNSET))
+        descriptions = cast(list[str], d.pop("descriptions", UNSET))
 
-        doc_url = []
         _doc_url = d.pop("docUrl", UNSET)
-        for doc_url_item_data in _doc_url or []:
-            doc_url_item = DocURL.from_dict(doc_url_item_data)
+        doc_url: list[DocURL] | Unset = UNSET
+        if _doc_url is not UNSET:
+            doc_url = []
+            for doc_url_item_data in _doc_url:
+                doc_url_item = DocURL.from_dict(doc_url_item_data)
 
-            doc_url.append(doc_url_item)
+                doc_url.append(doc_url_item)
 
         id = d.pop("id", UNSET)
 
@@ -127,7 +132,7 @@ class Preset:
         name = d.pop("name", UNSET)
 
         _partner = d.pop("partner", UNSET)
-        partner: Union[Unset, PresetPartner]
+        partner: PresetPartner | Unset
         if isinstance(_partner, Unset):
             partner = UNSET
         else:
@@ -135,12 +140,12 @@ class Preset:
 
         snippet = d.pop("snippet", UNSET)
 
-        _type = d.pop("type", UNSET)
-        type: Union[Unset, PresetType]
-        if isinstance(_type, Unset):
-            type = UNSET
+        _type_ = d.pop("type", UNSET)
+        type_: PresetType | Unset
+        if isinstance(_type_, Unset):
+            type_ = UNSET
         else:
-            type = PresetType(_type)
+            type_ = PresetType(_type_)
 
         preset = cls(
             capabilities=capabilities,
@@ -151,14 +156,14 @@ class Preset:
             name=name,
             partner=partner,
             snippet=snippet,
-            type=type,
+            type_=type_,
         )
 
         preset.additional_properties = d
         return preset
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

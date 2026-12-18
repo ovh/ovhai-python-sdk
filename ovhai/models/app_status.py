@@ -1,5 +1,8 @@
+from __future__ import annotations
+
 import datetime
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -21,71 +24,79 @@ T = TypeVar("T", bound="AppStatus")
 class AppStatus:
     """
     Attributes:
-        available_replicas (Union[Unset, int]):
-        data_sync (Union[Unset, List['DataSync']]):
-        grpc_address (Union[Unset, str]): Address to reach when you want to access the App's gRPC services Example:
+        available_replicas (int | Unset):
+        data_sync (list[DataSync] | Unset):
+        grpc_address (None | str | Unset): Address to reach when you want to access the App's gRPC services Example:
             https://00000000-0000-0000-0000-000000000000.app-grpc.gra.ai.cloud.ovh.net.
-        history (Union[Unset, List['AppStateHistory']]):
-        info (Union[Unset, Info]):
-        info_url (Union[Unset, str]): Return the information UI URL about the app Example:
+        history (list[AppStateHistory] | Unset):
+        info (Info | Unset):
+        info_url (None | str | Unset): Return the information UI URL about the app Example:
             https://ui.gra.ai.cloud.ovh.net/app/00000000-0000-0000-0000-000000000000.
-        internal_service_ip (Union[None, Unset, str]): Internal IP address of the app service
-        last_transition_date (Union[None, Unset, datetime.datetime]):
-        monitoring_url (Union[None, Unset, str]): Return the monitoring/grafana UI URL about the app Example:
+        internal_service_ip (None | str | Unset): Internal IP address of the app service
+        last_transition_date (datetime.datetime | None | Unset):
+        monitoring_url (None | str | Unset): Return the monitoring/grafana UI URL about the app Example:
             https://monitoring.gra.ai.cloud.ovh.net/d/app-gpu?var-
             app=00000000-0000-0000-0000-000000000000&from=0000000000000.
-        state (Union[Unset, str]):
-        url (Union[Unset, str]): App access url Example:
+        state (str | Unset):
+        url (None | str | Unset): App access url Example:
             https://00000000-0000-0000-0000-000000000000.app.gra.ai.cloud.ovh.net.
-        volumes (Union[Unset, List['VolumeStatus']]):
+        volumes (list[VolumeStatus] | Unset):
     """
 
-    available_replicas: Union[Unset, int] = UNSET
-    data_sync: Union[Unset, List["DataSync"]] = UNSET
-    grpc_address: Union[Unset, str] = UNSET
-    history: Union[Unset, List["AppStateHistory"]] = UNSET
-    info: Union[Unset, "Info"] = UNSET
-    info_url: Union[Unset, str] = UNSET
-    internal_service_ip: Union[None, Unset, str] = UNSET
-    last_transition_date: Union[None, Unset, datetime.datetime] = UNSET
-    monitoring_url: Union[None, Unset, str] = UNSET
-    state: Union[Unset, str] = UNSET
-    url: Union[Unset, str] = UNSET
-    volumes: Union[Unset, List["VolumeStatus"]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    available_replicas: int | Unset = UNSET
+    data_sync: list[DataSync] | Unset = UNSET
+    grpc_address: None | str | Unset = UNSET
+    history: list[AppStateHistory] | Unset = UNSET
+    info: Info | Unset = UNSET
+    info_url: None | str | Unset = UNSET
+    internal_service_ip: None | str | Unset = UNSET
+    last_transition_date: datetime.datetime | None | Unset = UNSET
+    monitoring_url: None | str | Unset = UNSET
+    state: str | Unset = UNSET
+    url: None | str | Unset = UNSET
+    volumes: list[VolumeStatus] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         available_replicas = self.available_replicas
 
-        data_sync: Union[Unset, List[Dict[str, Any]]] = UNSET
+        data_sync: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.data_sync, Unset):
             data_sync = []
             for data_sync_item_data in self.data_sync:
                 data_sync_item = data_sync_item_data.to_dict()
                 data_sync.append(data_sync_item)
 
-        grpc_address = self.grpc_address
+        grpc_address: None | str | Unset
+        if isinstance(self.grpc_address, Unset):
+            grpc_address = UNSET
+        else:
+            grpc_address = self.grpc_address
 
-        history: Union[Unset, List[Dict[str, Any]]] = UNSET
+        history: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.history, Unset):
             history = []
             for history_item_data in self.history:
                 history_item = history_item_data.to_dict()
                 history.append(history_item)
 
-        info: Union[Unset, Dict[str, Any]] = UNSET
+        info: dict[str, Any] | Unset = UNSET
         if not isinstance(self.info, Unset):
             info = self.info.to_dict()
 
-        info_url = self.info_url
+        info_url: None | str | Unset
+        if isinstance(self.info_url, Unset):
+            info_url = UNSET
+        else:
+            info_url = self.info_url
 
-        internal_service_ip: Union[None, Unset, str]
+        internal_service_ip: None | str | Unset
         if isinstance(self.internal_service_ip, Unset):
             internal_service_ip = UNSET
         else:
             internal_service_ip = self.internal_service_ip
 
-        last_transition_date: Union[None, Unset, str]
+        last_transition_date: None | str | Unset
         if isinstance(self.last_transition_date, Unset):
             last_transition_date = UNSET
         elif isinstance(self.last_transition_date, datetime.datetime):
@@ -93,7 +104,7 @@ class AppStatus:
         else:
             last_transition_date = self.last_transition_date
 
-        monitoring_url: Union[None, Unset, str]
+        monitoring_url: None | str | Unset
         if isinstance(self.monitoring_url, Unset):
             monitoring_url = UNSET
         else:
@@ -101,16 +112,20 @@ class AppStatus:
 
         state = self.state
 
-        url = self.url
+        url: None | str | Unset
+        if isinstance(self.url, Unset):
+            url = UNSET
+        else:
+            url = self.url
 
-        volumes: Union[Unset, List[Dict[str, Any]]] = UNSET
+        volumes: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.volumes, Unset):
             volumes = []
             for volumes_item_data in self.volumes:
                 volumes_item = volumes_item_data.to_dict()
                 volumes.append(volumes_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if available_replicas is not UNSET:
@@ -141,50 +156,72 @@ class AppStatus:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.app_state_history import AppStateHistory
         from ..models.data_sync import DataSync
         from ..models.info import Info
         from ..models.volume_status import VolumeStatus
 
-        d = src_dict.copy()
+        d = {k: v for k, v in src_dict.items() if v is not None}
         available_replicas = d.pop("availableReplicas", UNSET)
 
-        data_sync = []
         _data_sync = d.pop("dataSync", UNSET)
-        for data_sync_item_data in _data_sync or []:
-            data_sync_item = DataSync.from_dict(data_sync_item_data)
+        data_sync: list[DataSync] | Unset = UNSET
+        if _data_sync is not UNSET:
+            data_sync = []
+            for data_sync_item_data in _data_sync:
+                data_sync_item = DataSync.from_dict(data_sync_item_data)
 
-            data_sync.append(data_sync_item)
+                data_sync.append(data_sync_item)
 
-        grpc_address = d.pop("grpcAddress", UNSET)
+        def _parse_grpc_address(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        history = []
+        grpc_address = _parse_grpc_address(d.pop("grpcAddress", UNSET))
+
         _history = d.pop("history", UNSET)
-        for history_item_data in _history or []:
-            history_item = AppStateHistory.from_dict(history_item_data)
+        history: list[AppStateHistory] | Unset = UNSET
+        if _history is not UNSET:
+            history = []
+            for history_item_data in _history:
+                history_item = AppStateHistory.from_dict(history_item_data)
 
-            history.append(history_item)
+                history.append(history_item)
 
         _info = d.pop("info", UNSET)
-        info: Union[Unset, Info]
+        info: Info | Unset
         if isinstance(_info, Unset):
             info = UNSET
         else:
             info = Info.from_dict(_info)
 
-        info_url = d.pop("infoUrl", UNSET)
-
-        def _parse_internal_service_ip(data: object) -> Union[None, Unset, str]:
+        def _parse_info_url(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
-        internal_service_ip = _parse_internal_service_ip(d.pop("internalServiceIp", UNSET))
+        info_url = _parse_info_url(d.pop("infoUrl", UNSET))
 
-        def _parse_last_transition_date(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_internal_service_ip(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        internal_service_ip = _parse_internal_service_ip(
+            d.pop("internalServiceIp", UNSET)
+        )
+
+        def _parse_last_transition_date(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -195,31 +232,42 @@ class AppStatus:
                 last_transition_date_type_0 = isoparse(data)
 
                 return last_transition_date_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
-        last_transition_date = _parse_last_transition_date(d.pop("lastTransitionDate", UNSET))
+        last_transition_date = _parse_last_transition_date(
+            d.pop("lastTransitionDate", UNSET)
+        )
 
-        def _parse_monitoring_url(data: object) -> Union[None, Unset, str]:
+        def _parse_monitoring_url(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         monitoring_url = _parse_monitoring_url(d.pop("monitoringUrl", UNSET))
 
         state = d.pop("state", UNSET)
 
-        url = d.pop("url", UNSET)
+        def _parse_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        volumes = []
+        url = _parse_url(d.pop("url", UNSET))
+
         _volumes = d.pop("volumes", UNSET)
-        for volumes_item_data in _volumes or []:
-            volumes_item = VolumeStatus.from_dict(volumes_item_data)
+        volumes: list[VolumeStatus] | Unset = UNSET
+        if _volumes is not UNSET:
+            volumes = []
+            for volumes_item_data in _volumes:
+                volumes_item = VolumeStatus.from_dict(volumes_item_data)
 
-            volumes.append(volumes_item)
+                volumes.append(volumes_item)
 
         app_status = cls(
             available_replicas=available_replicas,
@@ -240,7 +288,7 @@ class AppStatus:
         return app_status
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

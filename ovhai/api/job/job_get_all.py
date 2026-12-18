@@ -1,10 +1,11 @@
 from http import HTTPStatus
-from typing import Any, Dict, List, Optional, Union, cast
+from typing import Any
 
 import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.error import Error
 from ...models.job_list import JobList
 from ...models.order import Order
 from ...ovhai_types import UNSET, Response, Unset
@@ -12,73 +13,73 @@ from ...ovhai_types import UNSET, Response, Unset
 
 def _get_kwargs(
     *,
-    page: Union[None, Unset, int] = UNSET,
-    size: Union[None, Unset, int] = UNSET,
-    order: Union[Unset, Order] = UNSET,
-    sort: Union[None, Unset, str] = UNSET,
-    updated_after: Union[None, Unset, int] = UNSET,
-    updated_before: Union[None, Unset, int] = UNSET,
-    status_state: Union[Unset, List[str]] = UNSET,
-    user_name: Union[None, Unset, str] = UNSET,
-    label_selector: Union[None, Unset, str] = UNSET,
-) -> Dict[str, Any]:
-    params: Dict[str, Any] = {}
+    page: int | None | Unset = UNSET,
+    size: int | None | Unset = UNSET,
+    order: Order | Unset = UNSET,
+    sort: None | str | Unset = UNSET,
+    updated_after: int | None | Unset = UNSET,
+    updated_before: int | None | Unset = UNSET,
+    status_state: list[str] | Unset = UNSET,
+    user_name: None | str | Unset = UNSET,
+    label_selector: None | str | Unset = UNSET,
+) -> dict[str, Any]:
+    params: dict[str, Any] = {}
 
-    json_page: Union[None, Unset, int]
+    json_page: int | None | Unset
     if isinstance(page, Unset):
         json_page = UNSET
     else:
         json_page = page
     params["page"] = json_page
 
-    json_size: Union[None, Unset, int]
+    json_size: int | None | Unset
     if isinstance(size, Unset):
         json_size = UNSET
     else:
         json_size = size
     params["size"] = json_size
 
-    json_order: Union[Unset, str] = UNSET
+    json_order: str | Unset = UNSET
     if not isinstance(order, Unset):
         json_order = order.value if order else None
 
     params["order"] = json_order
 
-    json_sort: Union[None, Unset, str]
+    json_sort: None | str | Unset
     if isinstance(sort, Unset):
         json_sort = UNSET
     else:
         json_sort = sort
     params["sort"] = json_sort
 
-    json_updated_after: Union[None, Unset, int]
+    json_updated_after: int | None | Unset
     if isinstance(updated_after, Unset):
         json_updated_after = UNSET
     else:
         json_updated_after = updated_after
     params["updatedAfter"] = json_updated_after
 
-    json_updated_before: Union[None, Unset, int]
+    json_updated_before: int | None | Unset
     if isinstance(updated_before, Unset):
         json_updated_before = UNSET
     else:
         json_updated_before = updated_before
     params["updatedBefore"] = json_updated_before
 
-    json_status_state: Union[Unset, List[str]] = UNSET
+    json_status_state: list[str] | Unset = UNSET
     if not isinstance(status_state, Unset):
         json_status_state = status_state
 
     params["statusState"] = json_status_state
 
-    json_user_name: Union[None, Unset, str]
+    json_user_name: None | str | Unset
     if isinstance(user_name, Unset):
         json_user_name = UNSET
     else:
         json_user_name = user_name
     params["userName"] = json_user_name
 
-    json_label_selector: Union[None, Unset, str]
+    json_label_selector: None | str | Unset
     if isinstance(label_selector, Unset):
         json_label_selector = UNSET
     else:
@@ -87,7 +88,7 @@ def _get_kwargs(
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/v1/job",
         "params": params,
@@ -97,21 +98,28 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[Union[Any, JobList]]:
-    if response.status_code == HTTPStatus.OK:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Error | JobList | None:
+    if response.status_code == 200:
         response_200 = JobList.from_dict(response.json())
 
         return response_200
-    if response.status_code == HTTPStatus.BAD_REQUEST:
-        response_400 = cast(Any, None)
+
+    if response.status_code == 400:
+        response_400 = Error.from_dict(response.json())
+
         return response_400
-    if response.status_code == HTTPStatus.UNAUTHORIZED:
-        response_401 = cast(Any, None)
+
+    if response.status_code == 401:
+        response_401 = Error.from_dict(response.json())
+
         return response_401
-    if response.status_code == HTTPStatus.FORBIDDEN:
-        response_403 = cast(Any, None)
+
+    if response.status_code == 403:
+        response_403 = Error.from_dict(response.json())
+
         return response_403
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -119,8 +127,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[Any, JobList]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[Error | JobList]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -131,29 +139,29 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    page: Union[None, Unset, int] = UNSET,
-    size: Union[None, Unset, int] = UNSET,
-    order: Union[Unset, Order] = UNSET,
-    sort: Union[None, Unset, str] = UNSET,
-    updated_after: Union[None, Unset, int] = UNSET,
-    updated_before: Union[None, Unset, int] = UNSET,
-    status_state: Union[Unset, List[str]] = UNSET,
-    user_name: Union[None, Unset, str] = UNSET,
-    label_selector: Union[None, Unset, str] = UNSET,
-) -> Response[Union[Any, JobList]]:
+    client: AuthenticatedClient | Client,
+    page: int | None | Unset = UNSET,
+    size: int | None | Unset = UNSET,
+    order: Order | Unset = UNSET,
+    sort: None | str | Unset = UNSET,
+    updated_after: int | None | Unset = UNSET,
+    updated_before: int | None | Unset = UNSET,
+    status_state: list[str] | Unset = UNSET,
+    user_name: None | str | Unset = UNSET,
+    label_selector: None | str | Unset = UNSET,
+) -> Response[Error | JobList]:
     """Paginated list of jobs
 
     Args:
-        page (Union[None, Unset, int]): page index in the result set
-        size (Union[None, Unset, int]): page size
-        order (Union[Unset, Order]):
-        sort (Union[None, Unset, str]): sort the result set with field Example: status.state.
-        updated_after (Union[None, Unset, int]): unix timestamp to filter results updated after
-        updated_before (Union[None, Unset, int]): unix timestamp to filter results updated before
-        status_state (Union[Unset, List[str]]): status to filter
-        user_name (Union[None, Unset, str]): user to filter
-        label_selector (Union[None, Unset, str]): Label selector used to filter Example:
+        page (int | None | Unset): page index in the result set
+        size (int | None | Unset): page size
+        order (Order | Unset):
+        sort (None | str | Unset): sort the result set with field Example: status.state.
+        updated_after (int | None | Unset): unix timestamp to filter results updated after
+        updated_before (int | None | Unset): unix timestamp to filter results updated before
+        status_state (list[str] | Unset): status to filter
+        user_name (None | str | Unset): user to filter
+        label_selector (None | str | Unset): Label selector used to filter Example:
             job_name=potions_cooking.
 
     Raises:
@@ -161,7 +169,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, JobList]]
+        Response[Error | JobList]
     """
 
     kwargs = _get_kwargs(
@@ -185,29 +193,29 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-    page: Union[None, Unset, int] = UNSET,
-    size: Union[None, Unset, int] = UNSET,
-    order: Union[Unset, Order] = UNSET,
-    sort: Union[None, Unset, str] = UNSET,
-    updated_after: Union[None, Unset, int] = UNSET,
-    updated_before: Union[None, Unset, int] = UNSET,
-    status_state: Union[Unset, List[str]] = UNSET,
-    user_name: Union[None, Unset, str] = UNSET,
-    label_selector: Union[None, Unset, str] = UNSET,
-) -> Optional[Union[Any, JobList]]:
+    client: AuthenticatedClient | Client,
+    page: int | None | Unset = UNSET,
+    size: int | None | Unset = UNSET,
+    order: Order | Unset = UNSET,
+    sort: None | str | Unset = UNSET,
+    updated_after: int | None | Unset = UNSET,
+    updated_before: int | None | Unset = UNSET,
+    status_state: list[str] | Unset = UNSET,
+    user_name: None | str | Unset = UNSET,
+    label_selector: None | str | Unset = UNSET,
+) -> Error | JobList | None:
     """Paginated list of jobs
 
     Args:
-        page (Union[None, Unset, int]): page index in the result set
-        size (Union[None, Unset, int]): page size
-        order (Union[Unset, Order]):
-        sort (Union[None, Unset, str]): sort the result set with field Example: status.state.
-        updated_after (Union[None, Unset, int]): unix timestamp to filter results updated after
-        updated_before (Union[None, Unset, int]): unix timestamp to filter results updated before
-        status_state (Union[Unset, List[str]]): status to filter
-        user_name (Union[None, Unset, str]): user to filter
-        label_selector (Union[None, Unset, str]): Label selector used to filter Example:
+        page (int | None | Unset): page index in the result set
+        size (int | None | Unset): page size
+        order (Order | Unset):
+        sort (None | str | Unset): sort the result set with field Example: status.state.
+        updated_after (int | None | Unset): unix timestamp to filter results updated after
+        updated_before (int | None | Unset): unix timestamp to filter results updated before
+        status_state (list[str] | Unset): status to filter
+        user_name (None | str | Unset): user to filter
+        label_selector (None | str | Unset): Label selector used to filter Example:
             job_name=potions_cooking.
 
     Raises:
@@ -215,7 +223,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, JobList]
+        Error | JobList
     """
 
     return sync_detailed(
@@ -234,29 +242,29 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    page: Union[None, Unset, int] = UNSET,
-    size: Union[None, Unset, int] = UNSET,
-    order: Union[Unset, Order] = UNSET,
-    sort: Union[None, Unset, str] = UNSET,
-    updated_after: Union[None, Unset, int] = UNSET,
-    updated_before: Union[None, Unset, int] = UNSET,
-    status_state: Union[Unset, List[str]] = UNSET,
-    user_name: Union[None, Unset, str] = UNSET,
-    label_selector: Union[None, Unset, str] = UNSET,
-) -> Response[Union[Any, JobList]]:
+    client: AuthenticatedClient | Client,
+    page: int | None | Unset = UNSET,
+    size: int | None | Unset = UNSET,
+    order: Order | Unset = UNSET,
+    sort: None | str | Unset = UNSET,
+    updated_after: int | None | Unset = UNSET,
+    updated_before: int | None | Unset = UNSET,
+    status_state: list[str] | Unset = UNSET,
+    user_name: None | str | Unset = UNSET,
+    label_selector: None | str | Unset = UNSET,
+) -> Response[Error | JobList]:
     """Paginated list of jobs
 
     Args:
-        page (Union[None, Unset, int]): page index in the result set
-        size (Union[None, Unset, int]): page size
-        order (Union[Unset, Order]):
-        sort (Union[None, Unset, str]): sort the result set with field Example: status.state.
-        updated_after (Union[None, Unset, int]): unix timestamp to filter results updated after
-        updated_before (Union[None, Unset, int]): unix timestamp to filter results updated before
-        status_state (Union[Unset, List[str]]): status to filter
-        user_name (Union[None, Unset, str]): user to filter
-        label_selector (Union[None, Unset, str]): Label selector used to filter Example:
+        page (int | None | Unset): page index in the result set
+        size (int | None | Unset): page size
+        order (Order | Unset):
+        sort (None | str | Unset): sort the result set with field Example: status.state.
+        updated_after (int | None | Unset): unix timestamp to filter results updated after
+        updated_before (int | None | Unset): unix timestamp to filter results updated before
+        status_state (list[str] | Unset): status to filter
+        user_name (None | str | Unset): user to filter
+        label_selector (None | str | Unset): Label selector used to filter Example:
             job_name=potions_cooking.
 
     Raises:
@@ -264,7 +272,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, JobList]]
+        Response[Error | JobList]
     """
 
     kwargs = _get_kwargs(
@@ -286,29 +294,29 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-    page: Union[None, Unset, int] = UNSET,
-    size: Union[None, Unset, int] = UNSET,
-    order: Union[Unset, Order] = UNSET,
-    sort: Union[None, Unset, str] = UNSET,
-    updated_after: Union[None, Unset, int] = UNSET,
-    updated_before: Union[None, Unset, int] = UNSET,
-    status_state: Union[Unset, List[str]] = UNSET,
-    user_name: Union[None, Unset, str] = UNSET,
-    label_selector: Union[None, Unset, str] = UNSET,
-) -> Optional[Union[Any, JobList]]:
+    client: AuthenticatedClient | Client,
+    page: int | None | Unset = UNSET,
+    size: int | None | Unset = UNSET,
+    order: Order | Unset = UNSET,
+    sort: None | str | Unset = UNSET,
+    updated_after: int | None | Unset = UNSET,
+    updated_before: int | None | Unset = UNSET,
+    status_state: list[str] | Unset = UNSET,
+    user_name: None | str | Unset = UNSET,
+    label_selector: None | str | Unset = UNSET,
+) -> Error | JobList | None:
     """Paginated list of jobs
 
     Args:
-        page (Union[None, Unset, int]): page index in the result set
-        size (Union[None, Unset, int]): page size
-        order (Union[Unset, Order]):
-        sort (Union[None, Unset, str]): sort the result set with field Example: status.state.
-        updated_after (Union[None, Unset, int]): unix timestamp to filter results updated after
-        updated_before (Union[None, Unset, int]): unix timestamp to filter results updated before
-        status_state (Union[Unset, List[str]]): status to filter
-        user_name (Union[None, Unset, str]): user to filter
-        label_selector (Union[None, Unset, str]): Label selector used to filter Example:
+        page (int | None | Unset): page index in the result set
+        size (int | None | Unset): page size
+        order (Order | Unset):
+        sort (None | str | Unset): sort the result set with field Example: status.state.
+        updated_after (int | None | Unset): unix timestamp to filter results updated after
+        updated_before (int | None | Unset): unix timestamp to filter results updated before
+        status_state (list[str] | Unset): status to filter
+        user_name (None | str | Unset): user to filter
+        label_selector (None | str | Unset): Label selector used to filter Example:
             job_name=potions_cooking.
 
     Raises:
@@ -316,7 +324,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, JobList]
+        Error | JobList
     """
 
     return (

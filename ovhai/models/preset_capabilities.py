@@ -1,4 +1,7 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,32 +19,32 @@ T = TypeVar("T", bound="PresetCapabilities")
 class PresetCapabilities:
     """
     Attributes:
-        exec_ (Union[Unset, bool]):
-        flavor_types (Union[Unset, List[str]]):
-        log (Union[Unset, bool]):
-        resources (Union[Unset, PresetResources]):
-        ssh (Union[Unset, bool]):
-        volume (Union[Unset, bool]):
+        exec_ (bool | Unset):
+        flavor_types (list[str] | Unset):
+        log (bool | Unset):
+        resources (PresetResources | Unset):
+        ssh (bool | Unset):
+        volume (bool | Unset):
     """
 
-    exec_: Union[Unset, bool] = UNSET
-    flavor_types: Union[Unset, List[str]] = UNSET
-    log: Union[Unset, bool] = UNSET
-    resources: Union[Unset, "PresetResources"] = UNSET
-    ssh: Union[Unset, bool] = UNSET
-    volume: Union[Unset, bool] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    exec_: bool | Unset = UNSET
+    flavor_types: list[str] | Unset = UNSET
+    log: bool | Unset = UNSET
+    resources: PresetResources | Unset = UNSET
+    ssh: bool | Unset = UNSET
+    volume: bool | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         exec_ = self.exec_
 
-        flavor_types: Union[Unset, List[str]] = UNSET
+        flavor_types: list[str] | Unset = UNSET
         if not isinstance(self.flavor_types, Unset):
             flavor_types = self.flavor_types
 
         log = self.log
 
-        resources: Union[Unset, Dict[str, Any]] = UNSET
+        resources: dict[str, Any] | Unset = UNSET
         if not isinstance(self.resources, Unset):
             resources = self.resources.to_dict()
 
@@ -49,7 +52,7 @@ class PresetCapabilities:
 
         volume = self.volume
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if exec_ is not UNSET:
@@ -68,18 +71,18 @@ class PresetCapabilities:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.preset_resources import PresetResources
 
-        d = src_dict.copy()
+        d = {k: v for k, v in src_dict.items() if v is not None}
         exec_ = d.pop("exec", UNSET)
 
-        flavor_types = cast(List[str], d.pop("flavorTypes", UNSET))
+        flavor_types = cast(list[str], d.pop("flavorTypes", UNSET))
 
         log = d.pop("log", UNSET)
 
         _resources = d.pop("resources", UNSET)
-        resources: Union[Unset, PresetResources]
+        resources: PresetResources | Unset
         if isinstance(_resources, Unset):
             resources = UNSET
         else:
@@ -102,7 +105,7 @@ class PresetCapabilities:
         return preset_capabilities
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,4 +1,7 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,22 +19,26 @@ T = TypeVar("T", bound="AppUpdateRequest")
 class AppUpdateRequest:
     """
     Attributes:
-        app_update (Union[Unset, AppUpdate]):
-        id (Union[Unset, str]):
+        app_update (AppUpdate | Unset):
+        id (None | str | Unset): id of the app
     """
 
-    app_update: Union[Unset, "AppUpdate"] = UNSET
-    id: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    app_update: AppUpdate | Unset = UNSET
+    id: None | str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        app_update: Union[Unset, Dict[str, Any]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        app_update: dict[str, Any] | Unset = UNSET
         if not isinstance(self.app_update, Unset):
             app_update = self.app_update.to_dict()
 
-        id = self.id
+        id: None | str | Unset
+        if isinstance(self.id, Unset):
+            id = UNSET
+        else:
+            id = self.id
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if app_update is not UNSET:
@@ -42,18 +49,25 @@ class AppUpdateRequest:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.app_update import AppUpdate
 
-        d = src_dict.copy()
+        d = {k: v for k, v in src_dict.items() if v is not None}
         _app_update = d.pop("appUpdate", UNSET)
-        app_update: Union[Unset, AppUpdate]
+        app_update: AppUpdate | Unset
         if isinstance(_app_update, Unset):
             app_update = UNSET
         else:
             app_update = AppUpdate.from_dict(_app_update)
 
-        id = d.pop("id", UNSET)
+        def _parse_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        id = _parse_id(d.pop("id", UNSET))
 
         app_update_request = cls(
             app_update=app_update,
@@ -64,7 +78,7 @@ class AppUpdateRequest:
         return app_update_request
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

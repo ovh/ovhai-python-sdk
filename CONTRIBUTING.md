@@ -13,6 +13,54 @@ pay attention to a few things:
  
 ##LANGUAGE_GUIDELINES##
  
+# Working on the SDK
+
+The package in `ovhai/` is **generated**, do not edit it by hand:
+
+```
+spec/swagger.json          OpenAPI specification of the OVHcloud AI API (GRA export)
+spec/config.yml            configuration of the generator
+scripts/generate.py        regenerates ovhai/ from the specification
+ovhai/pagination.py        hand-written helper (kept by the generator)
+tests/                     offline tests (tests/integration: tests against the real API)
+```
+
+Regenerate the SDK (the generator version is pinned in `scripts/requirements-gen.txt`):
+
+```bash
+python -m venv .venv-gen && .venv-gen/bin/pip install -r scripts/requirements-gen.txt
+.venv-gen/bin/python scripts/generate.py            # or --spec path/to/new/swagger.json
+```
+
+The OpenAPI specification does not always describe what the API really does. Every deviation we had to work around
+(request bodies, types, nullable or missing fields, defaults...) is a patch in `scripts/generate.py`, with a comment
+explaining the observed API behavior. If you need to fix generated code, add the fix there, otherwise the next
+regeneration silently drops it. Running the generator twice must give the same result.
+
+# Tests
+
+```bash
+pip install -e . pytest pytest-httpx
+pytest                                     # offline tests (models, requests, pagination)
+```
+
+The integration tests call the real API and are skipped without a token. They are grouped by product
+(`tests/integration/test_lifecycle_*.py`); the ones that create resources are marked `write` and only run with
+`OVHAI_ALLOW_WRITE=1`. They name their resources `ovhai-sdk-it-*` and delete them at the end, **but they create
+billable resources**: use a dedicated project.
+
+```bash
+export OVHAI_TOKEN=...                                  # AI token (role ai_training_operator for the write tests)
+export OVHAI_BASE_URL=https://gra.training.ai.cloud.ovh.net   # optional, this is the default (BHS: https://bhs...)
+pytest -m integration tests/integration                  # read-only checks
+OVHAI_ALLOW_WRITE=1 pytest -m integration tests/integration   # + notebooks, jobs, apps, volumes, data stores
+```
+
+Optional variables: `OVHAI_CLI_PARITY=1` (compare listings with the `ovhai` CLI, select the same region first with
+`ovhai config set GRA`), `OVHAI_TEST_CONTAINER` (use an existing Object Storage container instead of a temporary one),
+`OVHAI_ADMIN_TOKEN` (token and registry management routes, which refuse application tokens).
+For BHS, set `OVHAI_BASE_URL=https://bhs.training.ai.cloud.ovh.net` and `OVHAI_TEST_DATASTORE_ALIAS=BHS`.
+
 # Submitting Modifications
  
 The contributions should be submitted through Github Pull Requests

@@ -1,8 +1,12 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..models.token_spec_role import TokenSpecRole
 from ..ovhai_types import UNSET, Unset
 
 T = TypeVar("T", bound="TokenSpec")
@@ -12,56 +16,74 @@ T = TypeVar("T", bound="TokenSpec")
 class TokenSpec:
     """
     Attributes:
-        name (str):  Example: app-token.
-        role (str):
-        label_selector (Union[Unset, str]): Label selector used to filter resource for the token
+        label_selector (None | str | Unset): Label selector used to filter resource for the token
+        name (str | Unset): Token name Example: dev-team-access.
+        role (TokenSpecRole | Unset): permissions granted to the token
     """
 
-    name: str
-    role: str
-    label_selector: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    label_selector: None | str | Unset = UNSET
+    name: str | Unset = UNSET
+    role: TokenSpecRole | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
+        label_selector: None | str | Unset
+        if isinstance(self.label_selector, Unset):
+            label_selector = UNSET
+        else:
+            label_selector = self.label_selector
+
         name = self.name
 
-        role = self.role
+        role: str | Unset = UNSET
+        if not isinstance(self.role, Unset):
+            role = self.role.value
 
-        label_selector = self.label_selector
-
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update(
-            {
-                "name": name,
-                "role": role,
-            }
-        )
+        field_dict.update({})
         if label_selector is not UNSET:
             field_dict["labelSelector"] = label_selector
+        if name is not UNSET:
+            field_dict["name"] = name
+        if role is not UNSET:
+            field_dict["role"] = role
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
-        name = d.pop("name")
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = {k: v for k, v in src_dict.items() if v is not None}
 
-        role = d.pop("role")
+        def _parse_label_selector(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        label_selector = d.pop("labelSelector", UNSET)
+        label_selector = _parse_label_selector(d.pop("labelSelector", UNSET))
+
+        name = d.pop("name", UNSET)
+
+        _role = d.pop("role", UNSET)
+        role: TokenSpecRole | Unset
+        if isinstance(_role, Unset):
+            role = UNSET
+        else:
+            role = TokenSpecRole(_role)
 
         token_spec = cls(
+            label_selector=label_selector,
             name=name,
             role=role,
-            label_selector=label_selector,
         )
 
         token_spec.additional_properties = d
         return token_spec
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

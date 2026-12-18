@@ -1,5 +1,8 @@
+from __future__ import annotations
+
 import datetime
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -21,80 +24,88 @@ T = TypeVar("T", bound="JobStatus")
 class JobStatus:
     """
     Attributes:
-        data_sync (Union[Unset, List['DataSync']]):
-        duration (Union[Unset, int]): Time since the job is RUNNING in seconds
-        exit_code (Union[None, Unset, int]): If job is terminated, return the exit code of the job
-        external_ip (Union[None, Unset, str]): Job External IP
-        finalized_at (Union[None, Unset, datetime.datetime]):
-        grpc_address (Union[Unset, str]): Address to reach when you want to access the Job's gRPC services Example:
+        data_sync (list[DataSync] | Unset):
+        deleted (bool | None | Unset):
+        duration (str | Unset): Time since the job is RUNNING in seconds
+        exit_code (int | None | Unset): If job is terminated, return the exit code of the job
+        external_ip (None | str | Unset): Job External IP
+        finalized_at (datetime.datetime | None | Unset):
+        grpc_address (None | str | Unset): Address to reach when you want to access the Job's gRPC services Example:
             https://00000000-0000-0000-0000-000000000000.job-grpc.gra.ai.cloud.ovh.net.
-        history (Union[Unset, List['JobStateHistory']]):
-        info (Union[Unset, Info]):
-        info_url (Union[Unset, str]): Return the information UI URL about the job Example:
+        history (list[JobStateHistory] | Unset):
+        info (Info | Unset):
+        info_url (None | str | Unset): Return the information UI URL about the job Example:
             https://ui.gra.ai.cloud.ovh.net/job/00000000-0000-0000-0000-000000000000.
-        initializing_at (Union[None, Unset, datetime.datetime]):
-        ip (Union[None, Unset, str]): Job internal IP
-        last_transition_date (Union[None, Unset, datetime.datetime]):
-        monitoring_url (Union[None, Unset, str]): Return the monitoring/grafana UI URL about the job Example:
+        initializing_at (datetime.datetime | None | Unset):
+        ip (None | str | Unset): Job internal IP
+        last_transition_date (datetime.datetime | None | Unset):
+        monitoring_url (None | str | Unset): Return the monitoring/grafana UI URL about the job Example:
             https://monitoring.gra.ai.cloud.ovh.net/d/gpu?var-job=00000000-0000-0000-0000-000000000000&from=0000000000000.
-        queued_at (Union[None, Unset, datetime.datetime]):
-        ssh_url (Union[None, Unset, str]): Return ssh host and user to connect Example:
+        queued_at (datetime.datetime | None | Unset):
+        ssh_url (None | str | Unset): Return ssh host and user to connect Example:
             ssh://00000000-0000-0000-0000-000000000000@gra.ai.cloud.ovh.net.
-        started_at (Union[None, Unset, datetime.datetime]):
-        state (Union[Unset, str]):
-        stopped_at (Union[None, Unset, datetime.datetime]):
-        timeout_at (Union[None, Unset, datetime.datetime]):
-        url (Union[Unset, str]): Job access url Example:
+        started_at (datetime.datetime | None | Unset):
+        state (str | Unset):
+        stopped_at (datetime.datetime | None | Unset):
+        timeout_at (datetime.datetime | None | Unset):
+        url (None | str | Unset): Job access url Example:
             https://00000000-0000-0000-0000-000000000000.job.gra.ai.cloud.ovh.net.
-        volumes (Union[Unset, List['VolumeStatus']]):
+        volumes (list[VolumeStatus] | Unset):
     """
 
-    data_sync: Union[Unset, List["DataSync"]] = UNSET
-    duration: Union[Unset, int] = UNSET
-    exit_code: Union[None, Unset, int] = UNSET
-    external_ip: Union[None, Unset, str] = UNSET
-    finalized_at: Union[None, Unset, datetime.datetime] = UNSET
-    grpc_address: Union[Unset, str] = UNSET
-    history: Union[Unset, List["JobStateHistory"]] = UNSET
-    info: Union[Unset, "Info"] = UNSET
-    info_url: Union[Unset, str] = UNSET
-    initializing_at: Union[None, Unset, datetime.datetime] = UNSET
-    ip: Union[None, Unset, str] = UNSET
-    last_transition_date: Union[None, Unset, datetime.datetime] = UNSET
-    monitoring_url: Union[None, Unset, str] = UNSET
-    queued_at: Union[None, Unset, datetime.datetime] = UNSET
-    ssh_url: Union[None, Unset, str] = UNSET
-    started_at: Union[None, Unset, datetime.datetime] = UNSET
-    state: Union[Unset, str] = UNSET
-    stopped_at: Union[None, Unset, datetime.datetime] = UNSET
-    timeout_at: Union[None, Unset, datetime.datetime] = UNSET
-    url: Union[Unset, str] = UNSET
-    volumes: Union[Unset, List["VolumeStatus"]] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    data_sync: list[DataSync] | Unset = UNSET
+    deleted: bool | None | Unset = UNSET
+    duration: str | Unset = UNSET
+    exit_code: int | None | Unset = UNSET
+    external_ip: None | str | Unset = UNSET
+    finalized_at: datetime.datetime | None | Unset = UNSET
+    grpc_address: None | str | Unset = UNSET
+    history: list[JobStateHistory] | Unset = UNSET
+    info: Info | Unset = UNSET
+    info_url: None | str | Unset = UNSET
+    initializing_at: datetime.datetime | None | Unset = UNSET
+    ip: None | str | Unset = UNSET
+    last_transition_date: datetime.datetime | None | Unset = UNSET
+    monitoring_url: None | str | Unset = UNSET
+    queued_at: datetime.datetime | None | Unset = UNSET
+    ssh_url: None | str | Unset = UNSET
+    started_at: datetime.datetime | None | Unset = UNSET
+    state: str | Unset = UNSET
+    stopped_at: datetime.datetime | None | Unset = UNSET
+    timeout_at: datetime.datetime | None | Unset = UNSET
+    url: None | str | Unset = UNSET
+    volumes: list[VolumeStatus] | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        data_sync: Union[Unset, List[Dict[str, Any]]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        data_sync: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.data_sync, Unset):
             data_sync = []
             for data_sync_item_data in self.data_sync:
                 data_sync_item = data_sync_item_data.to_dict()
                 data_sync.append(data_sync_item)
 
+        deleted: bool | None | Unset
+        if isinstance(self.deleted, Unset):
+            deleted = UNSET
+        else:
+            deleted = self.deleted
+
         duration = self.duration
 
-        exit_code: Union[None, Unset, int]
+        exit_code: int | None | Unset
         if isinstance(self.exit_code, Unset):
             exit_code = UNSET
         else:
             exit_code = self.exit_code
 
-        external_ip: Union[None, Unset, str]
+        external_ip: None | str | Unset
         if isinstance(self.external_ip, Unset):
             external_ip = UNSET
         else:
             external_ip = self.external_ip
 
-        finalized_at: Union[None, Unset, str]
+        finalized_at: None | str | Unset
         if isinstance(self.finalized_at, Unset):
             finalized_at = UNSET
         elif isinstance(self.finalized_at, datetime.datetime):
@@ -102,22 +113,30 @@ class JobStatus:
         else:
             finalized_at = self.finalized_at
 
-        grpc_address = self.grpc_address
+        grpc_address: None | str | Unset
+        if isinstance(self.grpc_address, Unset):
+            grpc_address = UNSET
+        else:
+            grpc_address = self.grpc_address
 
-        history: Union[Unset, List[Dict[str, Any]]] = UNSET
+        history: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.history, Unset):
             history = []
             for history_item_data in self.history:
                 history_item = history_item_data.to_dict()
                 history.append(history_item)
 
-        info: Union[Unset, Dict[str, Any]] = UNSET
+        info: dict[str, Any] | Unset = UNSET
         if not isinstance(self.info, Unset):
             info = self.info.to_dict()
 
-        info_url = self.info_url
+        info_url: None | str | Unset
+        if isinstance(self.info_url, Unset):
+            info_url = UNSET
+        else:
+            info_url = self.info_url
 
-        initializing_at: Union[None, Unset, str]
+        initializing_at: None | str | Unset
         if isinstance(self.initializing_at, Unset):
             initializing_at = UNSET
         elif isinstance(self.initializing_at, datetime.datetime):
@@ -125,13 +144,13 @@ class JobStatus:
         else:
             initializing_at = self.initializing_at
 
-        ip: Union[None, Unset, str]
+        ip: None | str | Unset
         if isinstance(self.ip, Unset):
             ip = UNSET
         else:
             ip = self.ip
 
-        last_transition_date: Union[None, Unset, str]
+        last_transition_date: None | str | Unset
         if isinstance(self.last_transition_date, Unset):
             last_transition_date = UNSET
         elif isinstance(self.last_transition_date, datetime.datetime):
@@ -139,13 +158,13 @@ class JobStatus:
         else:
             last_transition_date = self.last_transition_date
 
-        monitoring_url: Union[None, Unset, str]
+        monitoring_url: None | str | Unset
         if isinstance(self.monitoring_url, Unset):
             monitoring_url = UNSET
         else:
             monitoring_url = self.monitoring_url
 
-        queued_at: Union[None, Unset, str]
+        queued_at: None | str | Unset
         if isinstance(self.queued_at, Unset):
             queued_at = UNSET
         elif isinstance(self.queued_at, datetime.datetime):
@@ -153,13 +172,13 @@ class JobStatus:
         else:
             queued_at = self.queued_at
 
-        ssh_url: Union[None, Unset, str]
+        ssh_url: None | str | Unset
         if isinstance(self.ssh_url, Unset):
             ssh_url = UNSET
         else:
             ssh_url = self.ssh_url
 
-        started_at: Union[None, Unset, str]
+        started_at: None | str | Unset
         if isinstance(self.started_at, Unset):
             started_at = UNSET
         elif isinstance(self.started_at, datetime.datetime):
@@ -169,7 +188,7 @@ class JobStatus:
 
         state = self.state
 
-        stopped_at: Union[None, Unset, str]
+        stopped_at: None | str | Unset
         if isinstance(self.stopped_at, Unset):
             stopped_at = UNSET
         elif isinstance(self.stopped_at, datetime.datetime):
@@ -177,7 +196,7 @@ class JobStatus:
         else:
             stopped_at = self.stopped_at
 
-        timeout_at: Union[None, Unset, str]
+        timeout_at: None | str | Unset
         if isinstance(self.timeout_at, Unset):
             timeout_at = UNSET
         elif isinstance(self.timeout_at, datetime.datetime):
@@ -185,20 +204,26 @@ class JobStatus:
         else:
             timeout_at = self.timeout_at
 
-        url = self.url
+        url: None | str | Unset
+        if isinstance(self.url, Unset):
+            url = UNSET
+        else:
+            url = self.url
 
-        volumes: Union[Unset, List[Dict[str, Any]]] = UNSET
+        volumes: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.volumes, Unset):
             volumes = []
             for volumes_item_data in self.volumes:
                 volumes_item = volumes_item_data.to_dict()
                 volumes.append(volumes_item)
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if data_sync is not UNSET:
             field_dict["dataSync"] = data_sync
+        if deleted is not UNSET:
+            field_dict["deleted"] = deleted
         if duration is not UNSET:
             field_dict["duration"] = duration
         if exit_code is not UNSET:
@@ -243,41 +268,52 @@ class JobStatus:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.data_sync import DataSync
         from ..models.info import Info
         from ..models.job_state_history import JobStateHistory
         from ..models.volume_status import VolumeStatus
 
-        d = src_dict.copy()
-        data_sync = []
+        d = {k: v for k, v in src_dict.items() if v is not None}
         _data_sync = d.pop("dataSync", UNSET)
-        for data_sync_item_data in _data_sync or []:
-            data_sync_item = DataSync.from_dict(data_sync_item_data)
+        data_sync: list[DataSync] | Unset = UNSET
+        if _data_sync is not UNSET:
+            data_sync = []
+            for data_sync_item_data in _data_sync:
+                data_sync_item = DataSync.from_dict(data_sync_item_data)
 
-            data_sync.append(data_sync_item)
+                data_sync.append(data_sync_item)
+
+        def _parse_deleted(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        deleted = _parse_deleted(d.pop("deleted", UNSET))
 
         duration = d.pop("duration", UNSET)
 
-        def _parse_exit_code(data: object) -> Union[None, Unset, int]:
+        def _parse_exit_code(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, int], data)
+            return cast(int | None | Unset, data)
 
         exit_code = _parse_exit_code(d.pop("exitCode", UNSET))
 
-        def _parse_external_ip(data: object) -> Union[None, Unset, str]:
+        def _parse_external_ip(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         external_ip = _parse_external_ip(d.pop("externalIp", UNSET))
 
-        def _parse_finalized_at(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_finalized_at(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -288,31 +324,47 @@ class JobStatus:
                 finalized_at_type_0 = isoparse(data)
 
                 return finalized_at_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
         finalized_at = _parse_finalized_at(d.pop("finalizedAt", UNSET))
 
-        grpc_address = d.pop("grpcAddress", UNSET)
+        def _parse_grpc_address(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        history = []
+        grpc_address = _parse_grpc_address(d.pop("grpcAddress", UNSET))
+
         _history = d.pop("history", UNSET)
-        for history_item_data in _history or []:
-            history_item = JobStateHistory.from_dict(history_item_data)
+        history: list[JobStateHistory] | Unset = UNSET
+        if _history is not UNSET:
+            history = []
+            for history_item_data in _history:
+                history_item = JobStateHistory.from_dict(history_item_data)
 
-            history.append(history_item)
+                history.append(history_item)
 
         _info = d.pop("info", UNSET)
-        info: Union[Unset, Info]
+        info: Info | Unset
         if isinstance(_info, Unset):
             info = UNSET
         else:
             info = Info.from_dict(_info)
 
-        info_url = d.pop("infoUrl", UNSET)
+        def _parse_info_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        def _parse_initializing_at(data: object) -> Union[None, Unset, datetime.datetime]:
+        info_url = _parse_info_url(d.pop("infoUrl", UNSET))
+
+        def _parse_initializing_at(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -323,22 +375,24 @@ class JobStatus:
                 initializing_at_type_0 = isoparse(data)
 
                 return initializing_at_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
         initializing_at = _parse_initializing_at(d.pop("initializingAt", UNSET))
 
-        def _parse_ip(data: object) -> Union[None, Unset, str]:
+        def _parse_ip(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         ip = _parse_ip(d.pop("ip", UNSET))
 
-        def _parse_last_transition_date(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_last_transition_date(
+            data: object,
+        ) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -349,22 +403,24 @@ class JobStatus:
                 last_transition_date_type_0 = isoparse(data)
 
                 return last_transition_date_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
-        last_transition_date = _parse_last_transition_date(d.pop("lastTransitionDate", UNSET))
+        last_transition_date = _parse_last_transition_date(
+            d.pop("lastTransitionDate", UNSET)
+        )
 
-        def _parse_monitoring_url(data: object) -> Union[None, Unset, str]:
+        def _parse_monitoring_url(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         monitoring_url = _parse_monitoring_url(d.pop("monitoringUrl", UNSET))
 
-        def _parse_queued_at(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_queued_at(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -375,22 +431,22 @@ class JobStatus:
                 queued_at_type_0 = isoparse(data)
 
                 return queued_at_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
         queued_at = _parse_queued_at(d.pop("queuedAt", UNSET))
 
-        def _parse_ssh_url(data: object) -> Union[None, Unset, str]:
+        def _parse_ssh_url(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(Union[None, Unset, str], data)
+            return cast(None | str | Unset, data)
 
         ssh_url = _parse_ssh_url(d.pop("sshUrl", UNSET))
 
-        def _parse_started_at(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_started_at(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -401,15 +457,15 @@ class JobStatus:
                 started_at_type_0 = isoparse(data)
 
                 return started_at_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
         started_at = _parse_started_at(d.pop("startedAt", UNSET))
 
         state = d.pop("state", UNSET)
 
-        def _parse_stopped_at(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_stopped_at(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -420,13 +476,13 @@ class JobStatus:
                 stopped_at_type_0 = isoparse(data)
 
                 return stopped_at_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
         stopped_at = _parse_stopped_at(d.pop("stoppedAt", UNSET))
 
-        def _parse_timeout_at(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_timeout_at(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -437,23 +493,33 @@ class JobStatus:
                 timeout_at_type_0 = isoparse(data)
 
                 return timeout_at_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
         timeout_at = _parse_timeout_at(d.pop("timeoutAt", UNSET))
 
-        url = d.pop("url", UNSET)
+        def _parse_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-        volumes = []
+        url = _parse_url(d.pop("url", UNSET))
+
         _volumes = d.pop("volumes", UNSET)
-        for volumes_item_data in _volumes or []:
-            volumes_item = VolumeStatus.from_dict(volumes_item_data)
+        volumes: list[VolumeStatus] | Unset = UNSET
+        if _volumes is not UNSET:
+            volumes = []
+            for volumes_item_data in _volumes:
+                volumes_item = VolumeStatus.from_dict(volumes_item_data)
 
-            volumes.append(volumes_item)
+                volumes.append(volumes_item)
 
         job_status = cls(
             data_sync=data_sync,
+            deleted=deleted,
             duration=duration,
             exit_code=exit_code,
             external_ip=external_ip,
@@ -480,7 +546,7 @@ class JobStatus:
         return job_status
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

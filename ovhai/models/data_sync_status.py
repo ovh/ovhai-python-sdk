@@ -1,5 +1,8 @@
+from __future__ import annotations
+
 import datetime
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union, cast
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,24 +22,24 @@ T = TypeVar("T", bound="DataSyncStatus")
 class DataSyncStatus:
     """
     Attributes:
-        ended_at (Union[None, Unset, datetime.datetime]):
-        info (Union[Unset, Info]):
-        progress (Union[Unset, List['DataSyncProgress']]):
-        queued_at (Union[Unset, datetime.datetime]):
-        started_at (Union[None, Unset, datetime.datetime]):
-        state (Union[Unset, str]):
+        ended_at (datetime.datetime | None | Unset):
+        info (Info | Unset):
+        progress (list[DataSyncProgress] | Unset):
+        queued_at (datetime.datetime | Unset):
+        started_at (datetime.datetime | None | Unset):
+        state (str | Unset):
     """
 
-    ended_at: Union[None, Unset, datetime.datetime] = UNSET
-    info: Union[Unset, "Info"] = UNSET
-    progress: Union[Unset, List["DataSyncProgress"]] = UNSET
-    queued_at: Union[Unset, datetime.datetime] = UNSET
-    started_at: Union[None, Unset, datetime.datetime] = UNSET
-    state: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    ended_at: datetime.datetime | None | Unset = UNSET
+    info: Info | Unset = UNSET
+    progress: list[DataSyncProgress] | Unset = UNSET
+    queued_at: datetime.datetime | Unset = UNSET
+    started_at: datetime.datetime | None | Unset = UNSET
+    state: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        ended_at: Union[None, Unset, str]
+    def to_dict(self) -> dict[str, Any]:
+        ended_at: None | str | Unset
         if isinstance(self.ended_at, Unset):
             ended_at = UNSET
         elif isinstance(self.ended_at, datetime.datetime):
@@ -44,22 +47,22 @@ class DataSyncStatus:
         else:
             ended_at = self.ended_at
 
-        info: Union[Unset, Dict[str, Any]] = UNSET
+        info: dict[str, Any] | Unset = UNSET
         if not isinstance(self.info, Unset):
             info = self.info.to_dict()
 
-        progress: Union[Unset, List[Dict[str, Any]]] = UNSET
+        progress: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.progress, Unset):
             progress = []
             for progress_item_data in self.progress:
                 progress_item = progress_item_data.to_dict()
                 progress.append(progress_item)
 
-        queued_at: Union[Unset, str] = UNSET
+        queued_at: str | Unset = UNSET
         if not isinstance(self.queued_at, Unset):
             queued_at = self.queued_at.isoformat()
 
-        started_at: Union[None, Unset, str]
+        started_at: None | str | Unset
         if isinstance(self.started_at, Unset):
             started_at = UNSET
         elif isinstance(self.started_at, datetime.datetime):
@@ -69,7 +72,7 @@ class DataSyncStatus:
 
         state = self.state
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if ended_at is not UNSET:
@@ -88,13 +91,13 @@ class DataSyncStatus:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.data_sync_progress import DataSyncProgress
         from ..models.info import Info
 
-        d = src_dict.copy()
+        d = {k: v for k, v in src_dict.items() if v is not None}
 
-        def _parse_ended_at(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_ended_at(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -105,34 +108,36 @@ class DataSyncStatus:
                 ended_at_type_0 = isoparse(data)
 
                 return ended_at_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
         ended_at = _parse_ended_at(d.pop("endedAt", UNSET))
 
         _info = d.pop("info", UNSET)
-        info: Union[Unset, Info]
+        info: Info | Unset
         if isinstance(_info, Unset):
             info = UNSET
         else:
             info = Info.from_dict(_info)
 
-        progress = []
         _progress = d.pop("progress", UNSET)
-        for progress_item_data in _progress or []:
-            progress_item = DataSyncProgress.from_dict(progress_item_data)
+        progress: list[DataSyncProgress] | Unset = UNSET
+        if _progress is not UNSET:
+            progress = []
+            for progress_item_data in _progress:
+                progress_item = DataSyncProgress.from_dict(progress_item_data)
 
-            progress.append(progress_item)
+                progress.append(progress_item)
 
         _queued_at = d.pop("queuedAt", UNSET)
-        queued_at: Union[Unset, datetime.datetime]
+        queued_at: datetime.datetime | Unset
         if isinstance(_queued_at, Unset):
             queued_at = UNSET
         else:
             queued_at = isoparse(_queued_at)
 
-        def _parse_started_at(data: object) -> Union[None, Unset, datetime.datetime]:
+        def _parse_started_at(data: object) -> datetime.datetime | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -143,9 +148,9 @@ class DataSyncStatus:
                 started_at_type_0 = isoparse(data)
 
                 return started_at_type_0
-            except:  # noqa: E722
+            except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(Union[None, Unset, datetime.datetime], data)
+            return cast(datetime.datetime | None | Unset, data)
 
         started_at = _parse_started_at(d.pop("startedAt", UNSET))
 
@@ -164,7 +169,7 @@ class DataSyncStatus:
         return data_sync_status
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

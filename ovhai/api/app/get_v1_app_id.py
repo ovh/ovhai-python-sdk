@@ -1,41 +1,53 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union, cast
+from typing import Any
+from urllib.parse import quote
+from uuid import UUID
 
 import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.app import App
+from ...models.error import Error
 from ...ovhai_types import Response
 
 
 def _get_kwargs(
-    id: str,
-) -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+    id: UUID,
+) -> dict[str, Any]:
+    _kwargs: dict[str, Any] = {
         "method": "get",
-        "url": f"/v1/app/{id}",
+        "url": "/v1/app/{id}".format(
+            id=quote(str(id), safe=""),
+        ),
     }
 
     return _kwargs
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[Union[Any, App]]:
-    if response.status_code == HTTPStatus.OK:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> App | Error | None:
+    if response.status_code == 200:
         response_200 = App.from_dict(response.json())
 
         return response_200
-    if response.status_code == HTTPStatus.UNAUTHORIZED:
-        response_401 = cast(Any, None)
+
+    if response.status_code == 401:
+        response_401 = Error.from_dict(response.json())
+
         return response_401
-    if response.status_code == HTTPStatus.FORBIDDEN:
-        response_403 = cast(Any, None)
+
+    if response.status_code == 403:
+        response_403 = Error.from_dict(response.json())
+
         return response_403
-    if response.status_code == HTTPStatus.NOT_FOUND:
-        response_404 = cast(Any, None)
+
+    if response.status_code == 404:
+        response_404 = Error.from_dict(response.json())
+
         return response_404
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -43,8 +55,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[Any, App]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[App | Error]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -54,21 +66,21 @@ def _build_response(
 
 
 def sync_detailed(
-    id: str,
+    id: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[Union[Any, App]]:
+    client: AuthenticatedClient | Client,
+) -> Response[App | Error]:
     """Get app information
 
     Args:
-        id (str):
+        id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, App]]
+        Response[App | Error]
     """
 
     kwargs = _get_kwargs(
@@ -83,21 +95,21 @@ def sync_detailed(
 
 
 def sync(
-    id: str,
+    id: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[Union[Any, App]]:
+    client: AuthenticatedClient | Client,
+) -> App | Error | None:
     """Get app information
 
     Args:
-        id (str):
+        id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, App]
+        App | Error
     """
 
     return sync_detailed(
@@ -107,21 +119,21 @@ def sync(
 
 
 async def asyncio_detailed(
-    id: str,
+    id: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[Union[Any, App]]:
+    client: AuthenticatedClient | Client,
+) -> Response[App | Error]:
     """Get app information
 
     Args:
-        id (str):
+        id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, App]]
+        Response[App | Error]
     """
 
     kwargs = _get_kwargs(
@@ -134,21 +146,21 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    id: str,
+    id: UUID,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[Union[Any, App]]:
+    client: AuthenticatedClient | Client,
+) -> App | Error | None:
     """Get app information
 
     Args:
-        id (str):
+        id (UUID):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, App]
+        App | Error
     """
 
     return (

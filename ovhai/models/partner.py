@@ -1,9 +1,10 @@
-import datetime
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 
 from ..ovhai_types import UNSET, Unset
 
@@ -18,32 +19,32 @@ T = TypeVar("T", bound="Partner")
 class Partner:
     """
     Attributes:
-        contract (Union[Unset, Contract]):
-        created_at (Union[Unset, datetime.datetime]):
-        description (Union[Unset, str]):
-        id (Union[Unset, str]):
-        name (Union[Unset, str]):
-        project_uuid (Union[Unset, str]):
-        updated_at (Union[Unset, datetime.datetime]):
+        contract (Contract | Unset):
+        created_at (str | Unset):
+        description (str | Unset):
+        id (str | Unset):
+        name (str | Unset):
+        project_uuid (str | Unset):
+        updated_at (str | Unset):
+        uuid (str | Unset):
     """
 
-    contract: Union[Unset, "Contract"] = UNSET
-    created_at: Union[Unset, datetime.datetime] = UNSET
-    description: Union[Unset, str] = UNSET
-    id: Union[Unset, str] = UNSET
-    name: Union[Unset, str] = UNSET
-    project_uuid: Union[Unset, str] = UNSET
-    updated_at: Union[Unset, datetime.datetime] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    contract: Contract | Unset = UNSET
+    created_at: str | Unset = UNSET
+    description: str | Unset = UNSET
+    id: str | Unset = UNSET
+    name: str | Unset = UNSET
+    project_uuid: str | Unset = UNSET
+    updated_at: str | Unset = UNSET
+    uuid: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
-        contract: Union[Unset, Dict[str, Any]] = UNSET
+    def to_dict(self) -> dict[str, Any]:
+        contract: dict[str, Any] | Unset = UNSET
         if not isinstance(self.contract, Unset):
             contract = self.contract.to_dict()
 
-        created_at: Union[Unset, str] = UNSET
-        if not isinstance(self.created_at, Unset):
-            created_at = self.created_at.isoformat()
+        created_at = self.created_at
 
         description = self.description
 
@@ -53,11 +54,11 @@ class Partner:
 
         project_uuid = self.project_uuid
 
-        updated_at: Union[Unset, str] = UNSET
-        if not isinstance(self.updated_at, Unset):
-            updated_at = self.updated_at.isoformat()
+        updated_at = self.updated_at
 
-        field_dict: Dict[str, Any] = {}
+        uuid = self.uuid
+
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if contract is not UNSET:
@@ -74,27 +75,24 @@ class Partner:
             field_dict["projectUuid"] = project_uuid
         if updated_at is not UNSET:
             field_dict["updatedAt"] = updated_at
+        if uuid is not UNSET:
+            field_dict["uuid"] = uuid
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.contract import Contract
 
-        d = src_dict.copy()
+        d = {k: v for k, v in src_dict.items() if v is not None}
         _contract = d.pop("contract", UNSET)
-        contract: Union[Unset, Contract]
+        contract: Contract | Unset
         if isinstance(_contract, Unset):
             contract = UNSET
         else:
             contract = Contract.from_dict(_contract)
 
-        _created_at = d.pop("createdAt", UNSET)
-        created_at: Union[Unset, datetime.datetime]
-        if isinstance(_created_at, Unset):
-            created_at = UNSET
-        else:
-            created_at = isoparse(_created_at)
+        created_at = d.pop("createdAt", UNSET)
 
         description = d.pop("description", UNSET)
 
@@ -104,12 +102,9 @@ class Partner:
 
         project_uuid = d.pop("projectUuid", UNSET)
 
-        _updated_at = d.pop("updatedAt", UNSET)
-        updated_at: Union[Unset, datetime.datetime]
-        if isinstance(_updated_at, Unset):
-            updated_at = UNSET
-        else:
-            updated_at = isoparse(_updated_at)
+        updated_at = d.pop("updatedAt", UNSET)
+
+        uuid = d.pop("uuid", UNSET)
 
         partner = cls(
             contract=contract,
@@ -119,13 +114,14 @@ class Partner:
             name=name,
             project_uuid=project_uuid,
             updated_at=updated_at,
+            uuid=uuid,
         )
 
         partner.additional_properties = d
         return partner
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

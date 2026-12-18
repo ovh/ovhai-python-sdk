@@ -1,4 +1,7 @@
-from typing import Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -12,27 +15,27 @@ T = TypeVar("T", bound="NotebookEnv")
 class NotebookEnv:
     """
     Attributes:
-        editor_id (Union[Unset, str]): Desired editor. Full list by running 'ovhai capabilities editor list' Example:
+        editor_id (str | Unset): Desired editor. Full list by running 'ovhai capabilities editor list' Example:
             jupyterlab.
-        framework_id (Union[Unset, str]): Desired framework. Full list by running 'ovhai capabilities framework list'
-            Example: conda.
-        framework_version (Union[Unset, str]): Desired version. Full list by running 'ovhai capabilities framework get
+        framework_id (str | Unset): Desired framework. Full list by running 'ovhai capabilities framework list' Example:
+            conda.
+        framework_version (str | Unset): Desired version. Full list by running 'ovhai capabilities framework get
             <framework_id>' Example: conda-py39-cudaDevel11.8-v22-4.
     """
 
-    editor_id: Union[Unset, str] = UNSET
-    framework_id: Union[Unset, str] = UNSET
-    framework_version: Union[Unset, str] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    editor_id: str | Unset = UNSET
+    framework_id: str | Unset = UNSET
+    framework_version: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         editor_id = self.editor_id
 
         framework_id = self.framework_id
 
         framework_version = self.framework_version
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if editor_id is not UNSET:
@@ -45,8 +48,8 @@ class NotebookEnv:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
-        d = src_dict.copy()
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = {k: v for k, v in src_dict.items() if v is not None}
         editor_id = d.pop("editorId", UNSET)
 
         framework_id = d.pop("frameworkId", UNSET)
@@ -63,7 +66,7 @@ class NotebookEnv:
         return notebook_env
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, Dict, List, Optional, Union
+from typing import Any
 
 import httpx
 
@@ -11,15 +11,18 @@ from ...ovhai_types import UNSET, Response, Unset
 
 def _get_kwargs(
     *,
-    compatible_with_editor: Union[Unset, str] = UNSET,
-) -> Dict[str, Any]:
-    params: Dict[str, Any] = {}
+    compatible_with_editor: str | Unset = UNSET,
+    type_: str | Unset = UNSET,
+) -> dict[str, Any]:
+    params: dict[str, Any] = {}
 
     params["compatibleWithEditor"] = compatible_with_editor
 
+    params["type"] = type_
+
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/v1/capabilities/notebook/framework",
         "params": params,
@@ -29,9 +32,9 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[List["NotebookFramework"]]:
-    if response.status_code == HTTPStatus.OK:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> list[NotebookFramework] | None:
+    if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
         for response_200_item_data in _response_200:
@@ -40,6 +43,7 @@ def _parse_response(
             response_200.append(response_200_item)
 
         return response_200
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -47,8 +51,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[List["NotebookFramework"]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[list[NotebookFramework]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -59,24 +63,27 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    compatible_with_editor: Union[Unset, str] = UNSET,
-) -> Response[List["NotebookFramework"]]:
+    client: AuthenticatedClient | Client,
+    compatible_with_editor: str | Unset = UNSET,
+    type_: str | Unset = UNSET,
+) -> Response[list[NotebookFramework]]:
     """List notebook frameworks for the current region
 
     Args:
-        compatible_with_editor (Union[Unset, str]):
+        compatible_with_editor (str | Unset):
+        type_ (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[List['NotebookFramework']]
+        Response[list[NotebookFramework]]
     """
 
     kwargs = _get_kwargs(
         compatible_with_editor=compatible_with_editor,
+        type_=type_,
     )
 
     response = client.get_httpx_client().request(
@@ -88,48 +95,54 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-    compatible_with_editor: Union[Unset, str] = UNSET,
-) -> Optional[List["NotebookFramework"]]:
+    client: AuthenticatedClient | Client,
+    compatible_with_editor: str | Unset = UNSET,
+    type_: str | Unset = UNSET,
+) -> list[NotebookFramework] | None:
     """List notebook frameworks for the current region
 
     Args:
-        compatible_with_editor (Union[Unset, str]):
+        compatible_with_editor (str | Unset):
+        type_ (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        List['NotebookFramework']
+        list[NotebookFramework]
     """
 
     return sync_detailed(
         client=client,
         compatible_with_editor=compatible_with_editor,
+        type_=type_,
     ).parsed
 
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    compatible_with_editor: Union[Unset, str] = UNSET,
-) -> Response[List["NotebookFramework"]]:
+    client: AuthenticatedClient | Client,
+    compatible_with_editor: str | Unset = UNSET,
+    type_: str | Unset = UNSET,
+) -> Response[list[NotebookFramework]]:
     """List notebook frameworks for the current region
 
     Args:
-        compatible_with_editor (Union[Unset, str]):
+        compatible_with_editor (str | Unset):
+        type_ (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[List['NotebookFramework']]
+        Response[list[NotebookFramework]]
     """
 
     kwargs = _get_kwargs(
         compatible_with_editor=compatible_with_editor,
+        type_=type_,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -139,25 +152,28 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-    compatible_with_editor: Union[Unset, str] = UNSET,
-) -> Optional[List["NotebookFramework"]]:
+    client: AuthenticatedClient | Client,
+    compatible_with_editor: str | Unset = UNSET,
+    type_: str | Unset = UNSET,
+) -> list[NotebookFramework] | None:
     """List notebook frameworks for the current region
 
     Args:
-        compatible_with_editor (Union[Unset, str]):
+        compatible_with_editor (str | Unset):
+        type_ (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        List['NotebookFramework']
+        list[NotebookFramework]
     """
 
     return (
         await asyncio_detailed(
             client=client,
             compatible_with_editor=compatible_with_editor,
+            type_=type_,
         )
     ).parsed

@@ -1,42 +1,55 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union, cast
+from typing import Any
+from urllib.parse import quote
+from uuid import UUID
 
 import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.error import Error
 from ...models.image_version import ImageVersion
 from ...ovhai_types import Response
 
 
 def _get_kwargs(
-    image_id: str,
+    image_id: UUID,
     tag: str,
-) -> Dict[str, Any]:
-    _kwargs: Dict[str, Any] = {
+) -> dict[str, Any]:
+    _kwargs: dict[str, Any] = {
         "method": "get",
-        "url": f"/v1/image/{image_id}/version/{tag}",
+        "url": "/v1/image/{image_id}/version/{tag}".format(
+            image_id=quote(str(image_id), safe=""),
+            tag=quote(str(tag), safe=""),
+        ),
     }
 
     return _kwargs
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[Union[Any, ImageVersion]]:
-    if response.status_code == HTTPStatus.OK:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Error | ImageVersion | None:
+    if response.status_code == 200:
         response_200 = ImageVersion.from_dict(response.json())
 
         return response_200
-    if response.status_code == HTTPStatus.BAD_REQUEST:
-        response_400 = cast(Any, None)
+
+    if response.status_code == 400:
+        response_400 = Error.from_dict(response.json())
+
         return response_400
-    if response.status_code == HTTPStatus.UNAUTHORIZED:
-        response_401 = cast(Any, None)
+
+    if response.status_code == 401:
+        response_401 = Error.from_dict(response.json())
+
         return response_401
-    if response.status_code == HTTPStatus.FORBIDDEN:
-        response_403 = cast(Any, None)
+
+    if response.status_code == 403:
+        response_403 = Error.from_dict(response.json())
+
         return response_403
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -44,8 +57,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[Any, ImageVersion]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[Error | ImageVersion]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -55,15 +68,15 @@ def _build_response(
 
 
 def sync_detailed(
-    image_id: str,
+    image_id: UUID,
     tag: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[Union[Any, ImageVersion]]:
+    client: AuthenticatedClient | Client,
+) -> Response[Error | ImageVersion]:
     """Get partner image version
 
     Args:
-        image_id (str):
+        image_id (UUID):
         tag (str):
 
     Raises:
@@ -71,7 +84,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, ImageVersion]]
+        Response[Error | ImageVersion]
     """
 
     kwargs = _get_kwargs(
@@ -87,15 +100,15 @@ def sync_detailed(
 
 
 def sync(
-    image_id: str,
+    image_id: UUID,
     tag: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[Union[Any, ImageVersion]]:
+    client: AuthenticatedClient | Client,
+) -> Error | ImageVersion | None:
     """Get partner image version
 
     Args:
-        image_id (str):
+        image_id (UUID):
         tag (str):
 
     Raises:
@@ -103,7 +116,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, ImageVersion]
+        Error | ImageVersion
     """
 
     return sync_detailed(
@@ -114,15 +127,15 @@ def sync(
 
 
 async def asyncio_detailed(
-    image_id: str,
+    image_id: UUID,
     tag: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Response[Union[Any, ImageVersion]]:
+    client: AuthenticatedClient | Client,
+) -> Response[Error | ImageVersion]:
     """Get partner image version
 
     Args:
-        image_id (str):
+        image_id (UUID):
         tag (str):
 
     Raises:
@@ -130,7 +143,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, ImageVersion]]
+        Response[Error | ImageVersion]
     """
 
     kwargs = _get_kwargs(
@@ -144,15 +157,15 @@ async def asyncio_detailed(
 
 
 async def asyncio(
-    image_id: str,
+    image_id: UUID,
     tag: str,
     *,
-    client: Union[AuthenticatedClient, Client],
-) -> Optional[Union[Any, ImageVersion]]:
+    client: AuthenticatedClient | Client,
+) -> Error | ImageVersion | None:
     """Get partner image version
 
     Args:
-        image_id (str):
+        image_id (UUID):
         tag (str):
 
     Raises:
@@ -160,7 +173,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, ImageVersion]
+        Error | ImageVersion
     """
 
     return (

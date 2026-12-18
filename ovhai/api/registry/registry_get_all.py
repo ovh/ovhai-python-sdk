@@ -1,29 +1,30 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union, cast
+from typing import Any
 
 import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.error import Error
 from ...models.registry_list import RegistryList
 from ...ovhai_types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     *,
-    page: Union[None, Unset, int] = UNSET,
-    size: Union[None, Unset, int] = UNSET,
-) -> Dict[str, Any]:
-    params: Dict[str, Any] = {}
+    page: int | None | Unset = UNSET,
+    size: int | None | Unset = UNSET,
+) -> dict[str, Any]:
+    params: dict[str, Any] = {}
 
-    json_page: Union[None, Unset, int]
+    json_page: int | None | Unset
     if isinstance(page, Unset):
         json_page = UNSET
     else:
         json_page = page
     params["page"] = json_page
 
-    json_size: Union[None, Unset, int]
+    json_size: int | None | Unset
     if isinstance(size, Unset):
         json_size = UNSET
     else:
@@ -32,7 +33,7 @@ def _get_kwargs(
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/v1/registry",
         "params": params,
@@ -42,21 +43,28 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[Union[Any, RegistryList]]:
-    if response.status_code == HTTPStatus.OK:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Error | RegistryList | None:
+    if response.status_code == 200:
         response_200 = RegistryList.from_dict(response.json())
 
         return response_200
-    if response.status_code == HTTPStatus.BAD_REQUEST:
-        response_400 = cast(Any, None)
+
+    if response.status_code == 400:
+        response_400 = Error.from_dict(response.json())
+
         return response_400
-    if response.status_code == HTTPStatus.UNAUTHORIZED:
-        response_401 = cast(Any, None)
+
+    if response.status_code == 401:
+        response_401 = Error.from_dict(response.json())
+
         return response_401
-    if response.status_code == HTTPStatus.FORBIDDEN:
-        response_403 = cast(Any, None)
+
+    if response.status_code == 403:
+        response_403 = Error.from_dict(response.json())
+
         return response_403
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -64,8 +72,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[Any, RegistryList]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[Error | RegistryList]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -76,22 +84,22 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    page: Union[None, Unset, int] = UNSET,
-    size: Union[None, Unset, int] = UNSET,
-) -> Response[Union[Any, RegistryList]]:
+    client: AuthenticatedClient | Client,
+    page: int | None | Unset = UNSET,
+    size: int | None | Unset = UNSET,
+) -> Response[Error | RegistryList]:
     """Paginated list of attached registries
 
     Args:
-        page (Union[None, Unset, int]): page index in the result set
-        size (Union[None, Unset, int]): page size
+        page (int | None | Unset): page index in the result set
+        size (int | None | Unset): page size
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, RegistryList]]
+        Response[Error | RegistryList]
     """
 
     kwargs = _get_kwargs(
@@ -108,22 +116,22 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-    page: Union[None, Unset, int] = UNSET,
-    size: Union[None, Unset, int] = UNSET,
-) -> Optional[Union[Any, RegistryList]]:
+    client: AuthenticatedClient | Client,
+    page: int | None | Unset = UNSET,
+    size: int | None | Unset = UNSET,
+) -> Error | RegistryList | None:
     """Paginated list of attached registries
 
     Args:
-        page (Union[None, Unset, int]): page index in the result set
-        size (Union[None, Unset, int]): page size
+        page (int | None | Unset): page index in the result set
+        size (int | None | Unset): page size
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, RegistryList]
+        Error | RegistryList
     """
 
     return sync_detailed(
@@ -135,22 +143,22 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    page: Union[None, Unset, int] = UNSET,
-    size: Union[None, Unset, int] = UNSET,
-) -> Response[Union[Any, RegistryList]]:
+    client: AuthenticatedClient | Client,
+    page: int | None | Unset = UNSET,
+    size: int | None | Unset = UNSET,
+) -> Response[Error | RegistryList]:
     """Paginated list of attached registries
 
     Args:
-        page (Union[None, Unset, int]): page index in the result set
-        size (Union[None, Unset, int]): page size
+        page (int | None | Unset): page index in the result set
+        size (int | None | Unset): page size
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, RegistryList]]
+        Response[Error | RegistryList]
     """
 
     kwargs = _get_kwargs(
@@ -165,22 +173,22 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-    page: Union[None, Unset, int] = UNSET,
-    size: Union[None, Unset, int] = UNSET,
-) -> Optional[Union[Any, RegistryList]]:
+    client: AuthenticatedClient | Client,
+    page: int | None | Unset = UNSET,
+    size: int | None | Unset = UNSET,
+) -> Error | RegistryList | None:
     """Paginated list of attached registries
 
     Args:
-        page (Union[None, Unset, int]): page index in the result set
-        size (Union[None, Unset, int]): page size
+        page (int | None | Unset): page index in the result set
+        size (int | None | Unset): page size
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, RegistryList]
+        Error | RegistryList
     """
 
     return (

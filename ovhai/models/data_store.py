@@ -1,10 +1,13 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.store_owner import StoreOwner
-from ..models.store_type import StoreType
+from ..models.data_store_owner import DataStoreOwner
+from ..models.data_store_type import DataStoreType
 from ..ovhai_types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -18,38 +21,42 @@ T = TypeVar("T", bound="DataStore")
 class DataStore:
     """
     Attributes:
-        alias (Union[Unset, str]):
-        credentials (Union[Unset, Credentials]):
-        endpoint (Union[Unset, str]):
-        owner (Union[Unset, StoreOwner]):
-        type (Union[Unset, StoreType]):
+        alias (str | Unset):
+        credentials (Credentials | Unset):
+        endpoint (None | str | Unset):
+        owner (DataStoreOwner | Unset):
+        type_ (DataStoreType | Unset):
     """
 
-    alias: Union[Unset, str] = UNSET
-    credentials: Union[Unset, "Credentials"] = UNSET
-    endpoint: Union[Unset, str] = UNSET
-    owner: Union[Unset, StoreOwner] = UNSET
-    type: Union[Unset, StoreType] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    alias: str | Unset = UNSET
+    credentials: Credentials | Unset = UNSET
+    endpoint: None | str | Unset = UNSET
+    owner: DataStoreOwner | Unset = UNSET
+    type_: DataStoreType | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         alias = self.alias
 
-        credentials: Union[Unset, Dict[str, Any]] = UNSET
+        credentials: dict[str, Any] | Unset = UNSET
         if not isinstance(self.credentials, Unset):
             credentials = self.credentials.to_dict()
 
-        endpoint = self.endpoint
+        endpoint: None | str | Unset
+        if isinstance(self.endpoint, Unset):
+            endpoint = UNSET
+        else:
+            endpoint = self.endpoint
 
-        owner: Union[Unset, str] = UNSET
+        owner: str | Unset = UNSET
         if not isinstance(self.owner, Unset):
             owner = self.owner.value
 
-        type: Union[Unset, str] = UNSET
-        if not isinstance(self.type, Unset):
-            type = self.type.value
+        type_: str | Unset = UNSET
+        if not isinstance(self.type_, Unset):
+            type_ = self.type_.value
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if alias is not UNSET:
@@ -60,54 +67,61 @@ class DataStore:
             field_dict["endpoint"] = endpoint
         if owner is not UNSET:
             field_dict["owner"] = owner
-        if type is not UNSET:
-            field_dict["type"] = type
+        if type_ is not UNSET:
+            field_dict["type"] = type_
 
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.credentials import Credentials
 
-        d = src_dict.copy()
+        d = {k: v for k, v in src_dict.items() if v is not None}
         alias = d.pop("alias", UNSET)
 
         _credentials = d.pop("credentials", UNSET)
-        credentials: Union[Unset, Credentials]
+        credentials: Credentials | Unset
         if isinstance(_credentials, Unset):
             credentials = UNSET
         else:
             credentials = Credentials.from_dict(_credentials)
 
-        endpoint = d.pop("endpoint", UNSET)
+        def _parse_endpoint(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        endpoint = _parse_endpoint(d.pop("endpoint", UNSET))
 
         _owner = d.pop("owner", UNSET)
-        owner: Union[Unset, StoreOwner]
+        owner: DataStoreOwner | Unset
         if isinstance(_owner, Unset):
             owner = UNSET
         else:
-            owner = StoreOwner(_owner)
+            owner = DataStoreOwner(_owner)
 
-        _type = d.pop("type", UNSET)
-        type: Union[Unset, StoreType]
-        if isinstance(_type, Unset):
-            type = UNSET
+        _type_ = d.pop("type", UNSET)
+        type_: DataStoreType | Unset
+        if isinstance(_type_, Unset):
+            type_ = UNSET
         else:
-            type = StoreType(_type)
+            type_ = DataStoreType(_type_)
 
         data_store = cls(
             alias=alias,
             credentials=credentials,
             endpoint=endpoint,
             owner=owner,
-            type=type,
+            type_=type_,
         )
 
         data_store.additional_properties = d
         return data_store
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:

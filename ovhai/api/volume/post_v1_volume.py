@@ -1,29 +1,29 @@
 from http import HTTPStatus
-from typing import Any, Dict, Optional, Union, cast
+from typing import Any
 
 import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.create_volume import CreateVolume
+from ...models.error import Error
 from ...models.user_volume import UserVolume
+from ...models.user_volume_create import UserVolumeCreate
 from ...ovhai_types import Response
 
 
 def _get_kwargs(
     *,
-    body: CreateVolume,
-) -> Dict[str, Any]:
-    headers: Dict[str, Any] = {}
+    body: UserVolumeCreate,
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
 
-    _kwargs: Dict[str, Any] = {
+    _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/v1/volume",
     }
 
-    _body = body.to_dict()
+    _kwargs["json"] = body.to_dict()
 
-    _kwargs["json"] = _body
     headers["Content-Type"] = "application/json"
 
     _kwargs["headers"] = headers
@@ -31,24 +31,33 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Optional[Union[Any, UserVolume]]:
-    if response.status_code == HTTPStatus.OK:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Error | UserVolume | None:
+    if response.status_code == 200:
         response_200 = UserVolume.from_dict(response.json())
 
         return response_200
-    if response.status_code == HTTPStatus.BAD_REQUEST:
-        response_400 = cast(Any, None)
+
+    if response.status_code == 400:
+        response_400 = Error.from_dict(response.json())
+
         return response_400
-    if response.status_code == HTTPStatus.UNAUTHORIZED:
-        response_401 = cast(Any, None)
+
+    if response.status_code == 401:
+        response_401 = Error.from_dict(response.json())
+
         return response_401
-    if response.status_code == HTTPStatus.PAYMENT_REQUIRED:
-        response_402 = cast(Any, None)
+
+    if response.status_code == 402:
+        response_402 = Error.from_dict(response.json())
+
         return response_402
-    if response.status_code == HTTPStatus.FORBIDDEN:
-        response_403 = cast(Any, None)
+
+    if response.status_code == 403:
+        response_403 = Error.from_dict(response.json())
+
         return response_403
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -56,8 +65,8 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: Union[AuthenticatedClient, Client], response: httpx.Response
-) -> Response[Union[Any, UserVolume]]:
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[Error | UserVolume]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -68,20 +77,20 @@ def _build_response(
 
 def sync_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    body: CreateVolume,
-) -> Response[Union[Any, UserVolume]]:
+    client: AuthenticatedClient | Client,
+    body: UserVolumeCreate,
+) -> Response[Error | UserVolume]:
     """Create a new volume
 
     Args:
-        body (CreateVolume):
+        body (UserVolumeCreate):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, UserVolume]]
+        Response[Error | UserVolume]
     """
 
     kwargs = _get_kwargs(
@@ -97,20 +106,20 @@ def sync_detailed(
 
 def sync(
     *,
-    client: Union[AuthenticatedClient, Client],
-    body: CreateVolume,
-) -> Optional[Union[Any, UserVolume]]:
+    client: AuthenticatedClient | Client,
+    body: UserVolumeCreate,
+) -> Error | UserVolume | None:
     """Create a new volume
 
     Args:
-        body (CreateVolume):
+        body (UserVolumeCreate):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, UserVolume]
+        Error | UserVolume
     """
 
     return sync_detailed(
@@ -121,20 +130,20 @@ def sync(
 
 async def asyncio_detailed(
     *,
-    client: Union[AuthenticatedClient, Client],
-    body: CreateVolume,
-) -> Response[Union[Any, UserVolume]]:
+    client: AuthenticatedClient | Client,
+    body: UserVolumeCreate,
+) -> Response[Error | UserVolume]:
     """Create a new volume
 
     Args:
-        body (CreateVolume):
+        body (UserVolumeCreate):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Union[Any, UserVolume]]
+        Response[Error | UserVolume]
     """
 
     kwargs = _get_kwargs(
@@ -148,20 +157,20 @@ async def asyncio_detailed(
 
 async def asyncio(
     *,
-    client: Union[AuthenticatedClient, Client],
-    body: CreateVolume,
-) -> Optional[Union[Any, UserVolume]]:
+    client: AuthenticatedClient | Client,
+    body: UserVolumeCreate,
+) -> Error | UserVolume | None:
     """Create a new volume
 
     Args:
-        body (CreateVolume):
+        body (UserVolumeCreate):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Union[Any, UserVolume]
+        Error | UserVolume
     """
 
     return (

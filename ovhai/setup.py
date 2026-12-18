@@ -7,7 +7,7 @@ long_description = (here / "../README.md").read_text()
 
 setup(
     name="ovhai",
-    version="0.1a4",
+    version="0.2.0rc1",
     description="A client library for accessing OVHcloud's AI Solutions",
     long_description=long_description,
     long_description_content_type='text/markdown',
@@ -17,8 +17,8 @@ setup(
       },
     license='Apache-2.0',
     packages=find_packages(),
-    python_requires=">=3.8, <4",
-    install_requires=["httpx >= 0.20.0, < 0.28.0", "attrs >= 21.3.0", "python-dateutil >= 2.8.0, < 3"],
+    python_requires=">=3.10, <4",
+    install_requires=["httpx >= 0.23.0, < 0.29.0", "attrs >= 22.2.0", "python-dateutil >= 2.8.0, < 3"],
     package_data={"ovhai": ["py.typed"]},
     zip_safe=False
 )

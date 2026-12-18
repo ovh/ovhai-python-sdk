@@ -1,4 +1,7 @@
-from typing import TYPE_CHECKING, Any, Dict, List, Type, TypeVar, Union
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -16,22 +19,22 @@ T = TypeVar("T", bound="Metadata")
 class Metadata:
     """
     Attributes:
-        current_page (Union[Unset, int]):
-        links (Union[Unset, Links]):
-        page_count (Union[Unset, int]):
-        total (Union[Unset, int]):
+        current_page (int | Unset):
+        links (Links | Unset):
+        page_count (int | Unset):
+        total (int | Unset):
     """
 
-    current_page: Union[Unset, int] = UNSET
-    links: Union[Unset, "Links"] = UNSET
-    page_count: Union[Unset, int] = UNSET
-    total: Union[Unset, int] = UNSET
-    additional_properties: Dict[str, Any] = _attrs_field(init=False, factory=dict)
+    current_page: int | Unset = UNSET
+    links: Links | Unset = UNSET
+    page_count: int | Unset = UNSET
+    total: int | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         current_page = self.current_page
 
-        links: Union[Unset, Dict[str, Any]] = UNSET
+        links: dict[str, Any] | Unset = UNSET
         if not isinstance(self.links, Unset):
             links = self.links.to_dict()
 
@@ -39,7 +42,7 @@ class Metadata:
 
         total = self.total
 
-        field_dict: Dict[str, Any] = {}
+        field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if current_page is not UNSET:
@@ -54,14 +57,14 @@ class Metadata:
         return field_dict
 
     @classmethod
-    def from_dict(cls: Type[T], src_dict: Dict[str, Any]) -> T:
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.links import Links
 
-        d = src_dict.copy()
+        d = {k: v for k, v in src_dict.items() if v is not None}
         current_page = d.pop("currentPage", UNSET)
 
         _links = d.pop("links", UNSET)
-        links: Union[Unset, Links]
+        links: Links | Unset
         if isinstance(_links, Unset):
             links = UNSET
         else:
@@ -82,7 +85,7 @@ class Metadata:
         return metadata
 
     @property
-    def additional_keys(self) -> List[str]:
+    def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 
     def __getitem__(self, key: str) -> Any:
