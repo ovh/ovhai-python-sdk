@@ -1,1 +1,1 @@
-openapi-python-client==0.28.4
+openapi-python-client==0.29.1
