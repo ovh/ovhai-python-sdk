@@ -7,7 +7,7 @@ long_description = (here / "../README.md").read_text()
 
 setup(
     name="ovhai",
-    version="0.2.0rc1",
+    version="0.2.0",
     description="A client library for accessing OVHcloud's AI Solutions",
     long_description=long_description,
     long_description_content_type='text/markdown',

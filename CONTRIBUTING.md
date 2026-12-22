@@ -58,7 +58,8 @@ OVHAI_ALLOW_WRITE=1 pytest -m integration tests/integration   # + notebooks, job
 
 Optional variables: `OVHAI_CLI_PARITY=1` (compare listings with the `ovhai` CLI, select the same region first with
 `ovhai config set GRA`), `OVHAI_TEST_CONTAINER` (use an existing Object Storage container instead of a temporary one),
-`OVHAI_ADMIN_TOKEN` (token and registry management routes, which refuse application tokens).
+`OVHAI_ADMIN_TOKEN` (token and registry management routes, which refuse application tokens). Tokens are specific to a
+region: use the admin token of the region set in `OVHAI_BASE_URL`, otherwise these tests fail with `401 invalid JWT token`.
 For BHS, set `OVHAI_BASE_URL=https://bhs.training.ai.cloud.ovh.net` and `OVHAI_TEST_DATASTORE_ALIAS=BHS`.
 
 # Submitting Modifications

@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0rc1 (unreleased)
+## 0.2.0 (2026-12-21)
 
 Full regeneration from the current OVHcloud AI API spec (`spec/swagger.json`) with
 `openapi-python-client` 0.28.4. Run `python scripts/generate.py` to regenerate;
